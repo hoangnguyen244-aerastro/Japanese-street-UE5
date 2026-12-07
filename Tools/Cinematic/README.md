@@ -1,0 +1,102 @@
+# NeoTokyo moving camera — automatic UE5.4 render
+
+**Status:** implementation committed to GitHub. Not yet executed or rendered
+on the user's Unreal Engine installation. A successful MP4 cannot be claimed
+until the Windows runner finishes and its output is inspected.
+
+## Purpose
+
+Generate an actual moving 3D camera within the original Level2_Tokyo map,
+render a 24-second video at 1280×720 and 24 FPS, and assemble PNG frames
+into an MP4 with FFmpeg. This is a conservative **first real render** aimed
+at the RTX 3060 Laptop 6 GB. It is not a pre-rendered slide/zoom animatic.
+
+The automation:
+- Opens the original Level2_Tokyo world but does **not** save/overwrite it.
+- Finds the currently loaded Tokyo street mesh and PlayerStart.
+- Estimates a street-level camera path from its road bounds and spawn height.
+- Creates a new Level Sequence under `/Game/NeoTokyo/Cinematics/Auto/` with
+  a spawnable CineCameraActor, animated transform and a Camera Cut track.
+- Renders PNG frames to `Saved/NeoTokyoRenders/<timestamp>/Frames/`.
+- Uses FFmpeg to assemble `NeoTokyo_Flythrough.mp4` if FFmpeg is installed.
+- Keeps all outputs outside tracked source project; sequence assets are small
+  and can be added to GitHub only after visual review.
+
+## How to run (no Unreal UI authoring)
+
+1. GitHub Desktop: update branch `feature/neo-tokyo-optimization-foundation`.
+2. **Close UE Editor** to avoid two editor processes using the same project.
+3. Double-click `RUN_NeoTokyo_Cinematic.cmd` in the project root on Windows.
+4. The runner opens UE5.4 Editor, runs the camera-generation script, starts
+   Movie Render Queue, then uses FFmpeg to encode an MP4.
+5. The output folder opens if successful.
+
+### Prerequisites
+
+- Windows with UE 5.4.4 at
+  `C:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe`.
+  If UE is elsewhere, set environment variable `UE_EDITOR_EXE` to its full path.
+- `PythonScriptPlugin`, `EditorScriptingUtilities`, `SequencerScripting`,
+  `MovieRenderPipeline` available. This branch enables them in `L1.uproject`.
+- Free disk space on the **D drive hosting the project** (rendered PNG frames may
+  require multiple gigabytes).
+- `ffmpeg.exe` available on PATH, or `FFMPEG_EXE` set to its executable path.
+  Without FFmpeg, Unreal can still produce PNG frames but not the final MP4.
+- The level's Tokyo street actor and at least one PlayerStart must be loaded
+  when the script runs; World Partition may cause an early preflight failure.
+
+## Output
+
+```text
+Saved/NeoTokyoRenders/YYYYMMDD_HHMMSS/
+  camera_route.json
+  pipeline_status.json
+  Frames/
+    NT_0000.png
+    NT_0001.png
+    ...
+  NeoTokyo_Flythrough.mp4
+```
+
+Check `pipeline_status.json`. `render_finished` alone does not guarantee
+a good picture: visually inspect the MP4 for clipping through buildings,
+missed signage, lighting and framing.
+
+## Known limitations
+
+- The camera route is generated from bounds automatically. This does **not**
+  guarantee a collision-free, well-composed, AAA-quality path. It may intersect
+  vehicles, facades, props or travel along the wrong orientation if the mesh
+  bounds are irregular. Check the first MP4 before increasing resolution.
+- The script does not fix known gameplay spawn/collision problems. Movie Render
+  Queue's spawnable camera is independent of the playable character.
+- Existing lighting, materials, sky and geometry are preserved: previously
+  identified visual issues are not silently considered fixed.
+- The command launcher and script have been syntax/review checked to the extent
+  possible outside UE, but have **not** been run on the user's actual project
+  in UE5.4.4. UE Python API/plugin compatibility should be validated from
+  `Saved/Logs/L1.log` if any error occurs.
+- For RTX 3060 6 GB, begin at 720p. Do not select 4K before confirming RAM,
+  VRAM and stable render output.
+- Script uses Movie Render Queue's asynchronous PIE executor and the Python
+  keep-alive flag, so the launched Editor should exit after render callback.
+  On executor failure it may stay open; close it only after reading logs.
+
+## Failure diagnosis
+
+- **No pipeline_status.json**: Unreal Editor did not execute Python; inspect
+  installation path, project plugin availability and `Saved/Logs/L1.log`.
+- **Stage error**: open JSON for traceback. Script avoids original map writes.
+- **No Camera Cut or frames**: check the generated Level Sequence asset,
+  plugin state and MRQ configuration API compatibility.
+- **Frames exist but no MP4**: install FFmpeg or set FFMPEG_EXE. Frames are safe.
+- **Image clips through buildings or looks too high/low**: inspect
+  `camera_route.json` and refine the auto-route algorithm; not a collision fix.
+- **Camera path and visual quality not good**: treat the resulting video as a
+  technical test, not a portfolio final.
+
+### UE5 API reference
+
+This implementation uses Python Editor Script execution, MovieScene
+SequenceExtensions spawnable bindings, DoubleChannel keyframes, MoviePipeline
+QueueSubsystem and PIEExecutor, documented by Epic for UE5.4.
