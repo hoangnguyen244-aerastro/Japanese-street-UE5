@@ -57,7 +57,28 @@ def locate_world():
     return world
 
 
+def ensure_world_partition_actors_loaded():
+    """Load this small map's actor descriptors in editor before camera planning.
+
+    UE 5.4 WorldPartitionBlueprintLibrary exposes get_actor_descs and load_actors
+    (which accepts actor GUIDs). We do not change streaming config or save level.
+    """
+    library = unreal.WorldPartitionBlueprintLibrary
+    descriptors = library.get_actor_descs() or []
+    unreal.log("NEOTOKYO WP: {} actor descriptors found".format(len(descriptors)))
+    if not descriptors:
+        unreal.log_warning("NEOTOKYO WP: no descriptors returned; loaded actors may already be available")
+        return
+    if len(descriptors) > 400:
+        raise RuntimeError(
+            "World Partition has {} descriptors; refusing to load this many on a 6GB GPU.".format(len(descriptors)))
+    guids = [d.get_editor_property("guid") for d in descriptors]
+    unreal.log("NEOTOKYO WP: loading {} actor descriptors".format(len(guids)))
+    library.load_actors(guids)
+
+
 def choose_camera_route():
+    ensure_world_partition_actors_loaded()
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
     street = []
     starts = []
