@@ -234,13 +234,14 @@ def render_movie(seq):
         unreal.log_error("NEOTOKYO MRQ ERROR: " + str(message))
 
     _finished_callback = (done, error)
-    _executor_ref = subsystem.render_queue_with_executor(unreal.MoviePipelinePIEExecutor)
-    if not _executor_ref:
-        raise RuntimeError("Could not create MRQ PIE executor.")
+    # Register callbacks before starting the async renderer. This prevents
+    # missing an early error/completion callback in automated runs.
+    _executor_ref = unreal.MoviePipelinePIEExecutor()
     _executor_ref.on_executor_finished_delegate.add_callable(done)
     _executor_ref.on_executor_errored_delegate.add_callable(error)
     status("render_started", output=FRAMES, width=RENDER_WIDTH,
            height=RENDER_HEIGHT, frame_count=FRAME_COUNT, fps=FPS)
+    subsystem.render_queue_with_executor_instance(_executor_ref)
 
 
 try:
