@@ -57,92 +57,162 @@ def locate_world():
     return world
 
 
-def ensure_world_partition_actors_loaded():
-    """Load this small map's actor descriptors in editor before camera planning.
+def _descriptor_text(desc, key):
+    try:
+        return str(desc.get_editor_property(key))
+    except Exception:
+        return ""
 
-    UE 5.4 WorldPartitionBlueprintLibrary exposes get_actor_descs and load_actors
-    (which accepts actor GUIDs). We do not change streaming config or save level.
-    """
-    library = unreal.WorldPartitionBlueprintLibrary
-    descriptors = library.get_actor_descs() or []
-    unreal.log("NEOTOKYO WP: {} actor descriptors found".format(len(descriptors)))
-    if not descriptors:
-        unreal.log_warning("NEOTOKYO WP: no descriptors returned; loaded actors may already be available")
-        return
-    if len(descriptors) > 400:
-        raise RuntimeError(
-            "World Partition has {} descriptors; refusing to load this many on a 6GB GPU.".format(len(descriptors)))
-    guids = [d.get_editor_property("guid") for d in descriptors]
-    unreal.log("NEOTOKYO WP: loading {} actor descriptors".format(len(guids)))
-    library.load_actors(guids)
+
+def _find_world_descriptors():
+    """Find actor metadata even if World Partition actors are unloaded."""
+    try:
+        descriptions = list(unreal.WorldPartitionBlueprintLibrary.get_actor_descs() or [])
+    except Exception as exc:
+        unreal.log_warning("NEOTOKYO WP descriptor lookup failed: {}".format(exc))
+        return None, None, 0
+    road = None
+    spawn = None
+    for desc in descriptions:
+        name = (_descriptor_text(desc, "label") + " " +
+                _descriptor_text(desc, "name")).lower()
+        if "tokyostreet_uvremapping_streets_ground" in name:
+            road = desc
+        if "playerstart" in name:
+            spawn = desc
+    unreal.log("NEOTOKYO WP: descs={} road={} playerstart={}".format(
+        len(descriptions), bool(road), bool(spawn)))
+    # Optional: request just the road's cell. The camera route does NOT
+    # depend on loading completion; this avoids the repeated 'found 0' error.
+    needed = [d for d in (road, spawn) if d]
+    if needed:
+        try:
+            unreal.WorldPartitionBlueprintLibrary.load_actors(
+                [d.get_editor_property("guid") for d in needed])
+        except Exception as exc:
+            unreal.log_warning("NEOTOKYO WP load_actors failed (route can continue): {}".format(exc))
+    return road, spawn, len(descriptions)
+
+
+def _bounds_from_desc(desc):
+    """Return world-space center and half extents, or None."""
+    if desc is None:
+        return None
+    try:
+        bounds = desc.get_editor_property("bounds")
+        low = bounds.min
+        high = bounds.max
+        return (
+            ((low.x + high.x) / 2.0, (low.y + high.y) / 2.0,
+             (low.z + high.z) / 2.0),
+            ((high.x - low.x) / 2.0, (high.y - low.y) / 2.0,
+             (high.z - low.z) / 2.0)
+        )
+    except Exception as exc:
+        unreal.log_warning("NEOTOKYO WP bounds unavailable: {}".format(exc))
+        return None
 
 
 def choose_camera_route():
-    ensure_world_partition_actors_loaded()
-    actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
-    street = []
-    starts = []
+    road_desc, spawn_desc, descriptor_count = _find_world_descriptors()
+    actor_api = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    actors = list(actor_api.get_all_level_actors())
+
+    # Confirmed in earlier UE5.4 log from this exact project:
+    # PlayerStart (900, 850, 92.013) cm. This is a safe fixed anchor,
+    # NOT a claim that the road geometry will always be walkable there.
+    spawn = (900.0, 850.0, 92.013)
+    source = "verified_log_anchor"
+    road_bounds = _bounds_from_desc(road_desc)
+
     for actor in actors:
         if isinstance(actor, unreal.PlayerStart):
-            starts.append(actor)
-        for comp in actor.get_components_by_class(unreal.StaticMeshComponent):
-            mesh = comp.get_editor_property("static_mesh")
-            if mesh and mesh.get_path_name().split(".")[0] == ROAD_PACKAGE:
-                street.append(actor)
-    if len(street) != 1:
-        raise RuntimeError("Expected 1 loaded street actor, found {}; load World Partition cells first.".format(len(street)))
-    if not starts:
-        raise RuntimeError("No PlayerStart loaded; cannot estimate eye height. Load cells first.")
-    # We use PlayerStart only for camera eye height, NOT gameplay spawning.
-    start = starts[0].get_actor_location()
-    center, extent = street[0].get_actor_bounds(False)
-    # Determine the long axis of the road from real world bounds.
-    along_y = extent.y >= extent.x
-    length = extent.y if along_y else extent.x
-    transverse = extent.x if along_y else extent.y
-    if length < 350 or transverse < 100:
-        raise RuntimeError("Street bounds are unexpectedly small; refusing blind camera placement.")
-    if length > 50000:
-        raise RuntimeError("Street bounds are over 1 km; verify imported scale before rendering.")
-    center_axis = center.y if along_y else center.x
-    other_axis = center.x if along_y else center.y
-    player_other = start.x if along_y else start.y
-    # Prefer the PlayerStart lane when it is inside road bounds; otherwise centerline.
-    if abs(player_other - other_axis) < transverse * 0.6:
-        other_axis = player_other
-    # Hold at street level. No triangle collision raycast (broken collision is
-    # known in this project); require visual validation of final camera results.
-    eye_z = float(start.z + 60.0)
-    # Start closest to current PlayerStart end, then travel towards the other end.
-    player_axis = start.y if along_y else start.x
-    far_side = -1 if player_axis > center_axis else 1
-    reach = min(length * 0.68, 2500.0)
-    p0 = center_axis - far_side * reach
-    p1 = center_axis + far_side * reach
-    direction = 1.0 if p1 > p0 else -1.0
-    yaw = 90.0 if along_y and direction > 0 else (
-        -90.0 if along_y else (0.0 if direction > 0 else 180.0))
+            p = actor.get_actor_location()
+            spawn = (float(p.x), float(p.y), float(p.z))
+            break
+    if road_bounds is None:
+        for actor in actors:
+            if "tokyostreet_uvremapping_streets_ground" not in actor.get_actor_label().lower():
+                continue
+            center, ext = actor.get_actor_bounds(False)
+            road_bounds = ((center.x, center.y, center.z),
+                           (ext.x, ext.y, ext.z))
+            source = "loaded_actor_bounds"
+            break
+    else:
+        source = "world_partition_actor_descriptor"
+
+    if road_bounds:
+        center, ext = road_bounds
+        along_y = ext[1] >= ext[0]
+        half_length = ext[1] if along_y else ext[0]
+        half_width = ext[0] if along_y else ext[1]
+        plausible = (350.0 <= half_length <= 50000.0
+                     and half_width >= 100.0)
+    else:
+        plausible = False
+
+    # If actor descriptors/bounds are unavailable, DO NOT abort; make a
+    # conservative camera path near the actual previously logged PlayerStart.
+    # This allows Sequencer/MRQ to be exercised without manual WP Editor work.
+    if not plausible:
+        source = "verified_log_anchor_fallback"
+        along_y = True
+        center = (spawn[0], spawn[1] - 400.0, 0.0)
+        ext = (350.0, 900.0, 40.0)
+        unreal.log_warning(
+            "NEOTOKYO: WP road bounds unavailable; using fallback 12m camera path. "
+            "Check visual framing in the first render.")
+    other_axis = spawn[0] if along_y else spawn[1]
+    central_other = center[0] if along_y else center[1]
+    half_width = ext[0] if along_y else ext[1]
+    if abs(other_axis - central_other) > half_width * 0.6:
+        other_axis = central_other
+    axis_center = center[1] if along_y else center[0]
+    axis_start = spawn[1] if along_y else spawn[0]
+    half_length = ext[1] if along_y else ext[0]
+    direction = -1.0 if axis_start >= axis_center else 1.0
+    start_axis = min(max(axis_start, axis_center-half_length*.65),
+                     axis_center+half_length*.65)
+    travel = min(half_length*.90, 1200.0)
+    end_axis = min(max(start_axis+direction*travel,
+                       axis_center-half_length*.70),
+                   axis_center+half_length*.70)
+    if abs(end_axis - start_axis) < 250:
+        end_axis = start_axis + direction*450
+    yaw = (90.0 if direction > 0 else -90.0) if along_y else (
+        0.0 if direction > 0 else 180.0)
+    eye_z = float(spawn[2] + 85.0)
+
     def point(alpha):
-        axis = p0 + (p1 - p0) * alpha
-        return (other_axis, axis, eye_z) if along_y else (axis, other_axis, eye_z)
+        axis = start_axis + (end_axis-start_axis)*alpha
+        return (other_axis, axis, eye_z) if along_y else (
+            axis, other_axis, eye_z)
+
     route = [
         (0, point(0.0), -1.5, yaw),
-        (int(FRAME_COUNT * .20), point(.18), -2.0, yaw),
-        (int(FRAME_COUNT * .45), point(.42), -1.2, yaw),
-        (int(FRAME_COUNT * .73), point(.73), -2.0, yaw),
-        (FRAME_COUNT - 1, point(.96), -1.0, yaw),
+        (int(FRAME_COUNT*.20), point(.18), -2.0, yaw),
+        (int(FRAME_COUNT*.45), point(.42), -1.2, yaw),
+        (int(FRAME_COUNT*.73), point(.73), -2.0, yaw),
+        (FRAME_COUNT-1, point(.96), -1.0, yaw)
     ]
-    return route, {
-        "road_actor": street[0].get_actor_label(),
-        "bounds_center_cm": [center.x, center.y, center.z],
-        "bounds_half_extents_cm": [extent.x, extent.y, extent.z],
-        "along_y": along_y,
+    report = {
+        "source": source,
+        "descriptor_count": descriptor_count,
+        "world_partition_road_found": road_desc is not None,
+        "road_bounds_center_cm": list(center),
+        "road_bounds_half_extents_cm": list(ext),
+        "known_player_start_cm": list(spawn),
         "estimated_camera_eye_z_cm": eye_z,
+        "requires_visual_review": True,
         "route": [
             {"frame": t, "position_cm": list(pos), "pitch": pitch, "yaw": angle}
             for t, pos, pitch, angle in route
-        ],
+        ]
     }
+    unreal.log("NEOTOKYO route: source={} from={} to={}".format(
+        source, route[0][1], route[-1][1]))
+    return route, report
 
 
 def create_sequence(route):
