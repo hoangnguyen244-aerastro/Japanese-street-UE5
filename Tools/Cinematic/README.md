@@ -129,3 +129,27 @@ a new timestamped folder and the previous JSON is preserved. If the next run
 fails, share the newest `pipeline_status.json` (not the older one). The
 new error will identify the next API or sequencing issue; success is not
 claimed until the PNG/MP4 output exists and has been inspected.
+
+## Fix for repeated loaded-road failure — run 20261208_063838
+
+The second uploaded pipeline_status.json still said:
+
+    Expected 1 loaded street actor, found 0; load World Partition cells first.
+
+So the previous fix did not solve the loaded-actor lookup. This revision
+**no longer requires a loaded street actor for the camera route**.
+
+It first reads the street's World Partition ActorDesc bounds and PlayerStart
+information (UE5.4 supports get_actor_descs without loading the actor).
+When that metadata is missing, it uses the previously logged PlayerStart
+coordinate (900,850,92.013) cm and creates a short conservative camera route
+along negative Y. The fallback route is an estimate based on this specific
+project, and must be visually inspected. The metadata source and path are
+written in camera_route.json, including source, descriptor_count and route.
+
+Consequently, a missing loaded actor should no longer halt before Sequencer.
+This does not guarantee that the following Sequencer/MRQ calls succeed, nor
+that World Partition scene cells will be visible in final render. A new
+timestamped render folder retains status of each attempt.
+
+No manual World Partition cell loading is required to attempt this revision.
