@@ -100,3 +100,32 @@ missed signage, lighting and framing.
 This implementation uses Python Editor Script execution, MovieScene
 SequenceExtensions spawnable bindings, DoubleChannel keyframes, MoviePipeline
 QueueSubsystem and PIEExecutor, documented by Epic for UE5.4.
+
+## Fix for the first reported run (2026-12-08)
+
+The uploaded `pipeline_status.json` showed exactly:
+
+```text
+stage: error
+Expected 1 loaded street actor, found 0; load World Partition cells first.
+```
+
+This means the map opened but the Editor did not load the road's World Partition
+actor cell in the automated session. The renderer previously looked only at
+currently loaded Editor actors. It did **not** reach Sequence creation or MRQ.
+
+The runner now calls the UE5.4-documented
+`WorldPartitionBlueprintLibrary.get_actor_descs()` and `load_actors(GUIDs)`
+before looking for road/PlayerStart. To protect 24 GB RAM and 6 GB VRAM, it
+refuses maps with more than 400 actor descriptors. This project previously had
+about 40 loaded actors, but the complete descriptor count is verified at run time.
+
+It also now installs Movie Render Queue callbacks **before** launching the async
+PIE executor to avoid missing early completion/error events.
+
+**Do not manually load World Partition in the UI for this script.** Close the
+Editor, pull the new branch, and double-click the same .cmd again. Each run has
+a new timestamped folder and the previous JSON is preserved. If the next run
+fails, share the newest `pipeline_status.json` (not the older one). The
+new error will identify the next API or sequencing issue; success is not
+claimed until the PNG/MP4 output exists and has been inspected.
