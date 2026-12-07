@@ -29,6 +29,8 @@ OUTPUT = os.environ.get(
     "NEOTOKYO_OUTPUT_DIR",
     os.path.join(unreal.Paths.project_saved_dir(), "NeoTokyoRenders", "Latest"))
 os.makedirs(OUTPUT, exist_ok=True)
+# Give every run a unique asset, avoiding changes to previous cinematic assets.
+SEQ_NAME = "LS_NT_AutoFlythrough_" + os.path.basename(os.path.normpath(OUTPUT))
 FRAMES = os.path.join(OUTPUT, "Frames")
 os.makedirs(FRAMES, exist_ok=True)
 STATUS_PATH = os.path.join(OUTPUT, "pipeline_status.json")
