@@ -17,6 +17,9 @@ if not exist "%SCRIPT%" (
 )
 
 rem The default engine directory can be overridden with UE_EDITOR_EXE.
+if not defined UE_EDITOR_EXE if exist "C:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe" set "UE_EDITOR_EXE=C:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe"
+if not defined UE_EDITOR_EXE if exist "D:\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe" set "UE_EDITOR_EXE=D:\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe"
+if not defined UE_EDITOR_EXE if exist "D:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe" set "UE_EDITOR_EXE=D:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe"
 if not defined UE_EDITOR_EXE set "UE_EDITOR_EXE=C:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe"
 if not exist "%UE_EDITOR_EXE%" (
  echo ERROR: UnrealEditor.exe not found:
