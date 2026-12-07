@@ -153,3 +153,21 @@ that World Partition scene cells will be visible in final render. A new
 timestamped render folder retains status of each attempt.
 
 No manual World Partition cell loading is required to attempt this revision.
+
+## Fix for third run (2026-12-08 06:50) — UE5.4 Sequencer API
+
+The uploaded pipeline_status.json reports:
+- World Partition lookup succeeded, and camera_route.json contains a valid 5-key route.
+- Sequence creation failed at:
+  `AttributeError: 'MovieScene3DTransformSection' object has no attribute 'get_channels'`.
+
+Unreal Engine **5.4** exposes `MovieSceneSection.get_all_channels()` and
+`MovieSceneSectionExtensions.get_all_channels(section)`, not `get_channels()`.
+The camera keyframe generator now uses the documented method with a fallback,
+and validates that exactly nine transform channels were returned.
+The render has **not** been validated on the user's GPU yet; no PNG/MP4 output
+was produced by the failed run.
+
+Next test: pull this commit, close UE, run the same CMD. The new timestamped
+output directory will contain either a successful render or a new Python error.
+Do not import the JSON into Unreal Content Browser.
