@@ -1,0 +1,10 @@
+{
+  "file_count": 462,
+  "source_bytes": 343219987,
+  "generated_bytes": 77331903,
+  "total_bytes": 420551890,
+  "source_target_bytes": 5368709120,
+  "source_hard_cap_bytes": 21474836480,
+  "under_hard_cap": true,
+  "note": "Disk sizes are not runtime RAM/VRAM or packaged build sizes."
+}

@@ -1,0 +1,463 @@
+path,bytes,group,kind
+Intermediate/CachedAssetRegistry_0.bin,23389188,generated,.bin
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_02_BN.uasset,21139649,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_01_BN.uasset,18514290,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Shiba_Base_MaskMap_Auto1.uasset,16797132,generated,Unreal asset
+Saved/Autosaves/Game/MyAsset/Shiba_Base_BaseMap_Auto1.uasset,16795647,generated,Unreal asset
+Saved/Autosaves/Game/MyAsset/Shiba_Base_NormalMap_Auto1.uasset,16792409,generated,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_02_MSR_MSK.uasset,13677737,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_02_CCRCCPlastic_MSK.uasset,13144179,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_Normal.uasset,13086704,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_01_MSR_MSK.uasset,11038311,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_01_CCRCCPlastic_MSK.uasset,10272108,source,Unreal asset
+Content/FirstPerson/Maps/FirstPersonMap_BuiltData.uasset,9571438,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_02_D.uasset,9033644,source,Unreal asset
+Content/FPWeapon/Materials/MaterialLayers/T_ML_Aluminum01.uasset,8753839,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_02_ASAOPMASK_MSK.uasset,8341514,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_02_N.uasset,7269456,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_01_N.uasset,7198372,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_BaseColor.uasset,6492206,source,Unreal asset
+Content/FPWeapon/Materials/MaterialLayers/T_ML_FineRubber.uasset,6357504,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_01_D.uasset,5740476,source,Unreal asset
+Content/FirstPersonArms/Character/Mesh/SK_Mannequin_Arms.uasset,5588863,source,Unreal asset
+Content/FPWeapon/Materials/MaterialLayers/T_ML_Rubber_Blue_01_D.uasset,5504250,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_BaseColor.uasset,5411916,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_Normal.uasset,5090918,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Normal.uasset,5036549,source,Unreal asset
+Content/FPWeapon/Materials/MaterialLayers/T_ML_Rubber_Blue_01_N.uasset,4902831,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_BaseColor.uasset,4746711,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Normal.uasset,4490980,source,Unreal asset
+Content/FPWeapon/Materials/MaterialLayers/T_ML_Aluminum01_N.uasset,4448460,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_BaseColor.uasset,4348113,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Normal.uasset,4086586,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Normal.uasset,4082068,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_BaseColor.uasset,3861236,source,Unreal asset
+Content/MyAsset/Shiba_Character/Shiba_Base_BaseMap.uasset,3802689,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_BaseColor.uasset,3682840,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_01_ASAOPMASK_MSK.uasset,3612738,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_Height.uasset,3603226,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_Normal.uasset,3555674,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_BaseColor.uasset,3075723,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_BaseColor.uasset,3058629,source,Unreal asset
+Content/MyAsset/Shiba_Character/Shiba_Base_MaskMap.uasset,3011473,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B5/Building_05_Floor_H_mat_Roughness.uasset,2898339,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Normal.uasset,2831396,source,Unreal asset
+Content/MyAsset/Shiba_Character/Shiba_Base_NormalMap.uasset,2688861,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_Roughness.uasset,2540326,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_BaseColor.uasset,2466892,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_BaseColor.uasset,2291183,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_AO.uasset,2258954,source,Unreal asset
+Content/FPWeapon/Mesh/SK_FPGun.uasset,2162660,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_02_Tan.uasset,2153913,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_AO.uasset,2068182,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_AO.uasset,2021798,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Roughness.uasset,2020837,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_AO.uasset,1936472,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Roughness.uasset,1860319,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_Roughness.uasset,1844742,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_AO.uasset,1802240,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_AO.uasset,1758623,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_AO.uasset,1720208,source,Unreal asset
+Saved/Crashes/UECC-Windows-6DA41E234F6EF26762BABEB18CE1DDEE_0000/UEMinidump.dmp,1705582,generated,.dmp
+Content/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_AO.uasset,1671030,source,Unreal asset
+Content/FPWeapon/Textures/T_FPGun_N.uasset,1616497,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Thickness.uasset,1583575,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Thickness.uasset,1573033,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Thickness.uasset,1522152,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Thickness.uasset,1507736,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Roughness.uasset,1476668,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Thickness.uasset,1427258,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Roughness.uasset,1405747,source,Unreal asset
+Content/FirstPersonArms/Character/Textures/Manny/T_Manny_01_Tan.uasset,1357893,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_Roughness.uasset,1333993,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_Roughness.uasset,1317295,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_AO.uasset,1266382,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Idle.uasset,1231790,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Roughness.uasset,1132586,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_Height.uasset,1048247,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_Roughness.uasset,953624,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_AO.uasset,919189,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Curvature.uasset,902810,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Curvature.uasset,896661,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Curvature.uasset,841231,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_Emissive.uasset,826697,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Curvature.uasset,788875,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_Height.uasset,777476,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Height.uasset,747861,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Height.uasset,746459,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Curvature.uasset,739322,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Height.uasset,702488,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Height.uasset,680083,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Run_Fwd.uasset,672062,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Height.uasset,639026,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Falling.uasset,635462,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Jump.uasset,448652,source,Unreal asset
+Content/FirstPersonArms/Animations/FirstPerson_AnimBP.uasset,445166,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Land.uasset,444422,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_Normal.uasset,425735,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Rifle_Idle.uasset,360496,source,Unreal asset
+Content/FPWeapon/Audio/FirstPersonTemplateWeaponFire02.uasset,306457,source,Unreal asset
+Saved/Crashes/UECC-Windows-6DA41E234F6EF26762BABEB18CE1DDEE_0000/L1.log,304040,generated,.log
+Content/FirstPersonArms/Animations/FP_Rifle_Falling.uasset,290495,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Rifle_Run.uasset,277215,source,Unreal asset
+Content/FPWeapon/Textures/T_FPGun_M.uasset,266945,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Rifle_Land.uasset,260345,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Rifle_Fire.uasset,255326,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Rifle_Jump.uasset,232907,source,Unreal asset
+Saved/Logs/L1.log,221201,generated,.log
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_08.uasset,203575,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_Metallic.uasset,187979,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_Metallic.uasset,173295,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_Normal.uasset,158272,source,Unreal asset
+Content/FirstPersonArms/Character/Mesh/SK_Mannequin_Arms_Skeleton.uasset,158181,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Emissive.uasset,145549,source,Unreal asset
+Saved/Telemetry/Telemetry.json,145250,generated,.json
+Content/FirstPerson/Blueprints/BP_Weapon_Component.uasset,140819,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Metallic.uasset,139447,source,Unreal asset
+Content/FPWeapon/Materials/M_FPGun.uasset,135198,source,Unreal asset
+Content/MyAsset/Shiba_Character/Shiba_Base_Shiba_Base_Body.uasset,133064,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Shiba_Base_Shiba_Base_Body_Auto1.uasset,133016,generated,Unreal asset
+Content/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Metallic.uasset,132758,source,Unreal asset
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_05.uasset,131361,source,Unreal asset
+Saved/Config/WindowsEditor/EditorPerProjectUserSettings.ini,128974,generated,Config
+Content/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Metallic.uasset,126037,source,Unreal asset
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_07.uasset,120526,source,Unreal asset
+Saved/ShaderDebugInfo/PCD3D_SM6/WorldGridMaterial_ea5d70b5306083b5/Default/DDCKey-Editor.txt,118269,generated,.txt
+Content/FPWeapon/Materials/MaterialLayers/ML_SoftMetal_UE4.uasset,116886,source,Unreal asset
+Content/FPWeapon/Materials/MaterialLayers/ML_GlossyBlack_Latex_UE4.uasset,116110,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_Height.uasset,114720,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_Emissive.uasset,113461,source,Unreal asset
+Content/FPWeapon/Materials/BaseMaterial.uasset,113203,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Metallic.uasset,111343,source,Unreal asset
+Saved/Crashes/UECC-Windows-6DA41E234F6EF26762BABEB18CE1DDEE_0000/CrashContext.runtime-xml,106896,generated,.runtime-xml
+Content/FirstPerson/Blueprints/BP_Pickup_Rifle.uasset,100846,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Emissive.uasset,100646,source,Unreal asset
+Content/FPWeapon/Materials/MaterialLayers/ML_Plastic_Shiny_Beige.uasset,99007,source,Unreal asset
+Content/FPWeapon/Materials/FirstPersonProjectileMaterial.uasset,98384,source,Unreal asset
+Content/FPWeapon/Materials/MaterialLayers/ML_Screen.uasset,96590,source,Unreal asset
+Content/FirstPerson/Blueprints/BP_FirstPersonCharacter.uasset,89471,source,Unreal asset
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Car.uasset,88138,source,Unreal asset
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_02.uasset,84446,source,Unreal asset
+Content/FirstPersonArms/Character/Materials/M_Mannequin.uasset,83174,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B5/Building_05_Floor_H_mat_Normal.uasset,82440,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Emissive.uasset,77188,source,Unreal asset
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_04.uasset,76086,source,Unreal asset
+Saved/Logs/WorldPartition/StreamingGeneration-PIE_Level2_Tokyo-00002898-2026-10-15T10.12.23.870Z.log,74805,generated,.log
+Saved/Logs/WorldPartition/StreamingGeneration-PIE_Level2_Tokyo-00002898-2026-10-15T13.33.53.213Z.log,74805,generated,.log
+Saved/AutoScreenshot.png,72819,generated,.png
+Content/FirstPersonArms/Character/Textures/Shared/T_UE_Logo_M.uasset,70081,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_Emissive.uasset,69702,source,Unreal asset
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_06.uasset,69466,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Emissive.uasset,68218,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_Emissive.uasset,66291,source,Unreal asset
+Content/FirstPerson/Blueprints/BP_FirstPersonProjectile.uasset,57532,source,Unreal asset
+Content/FirstPersonArms/Character/Materials/Functions/MF_logo3layers.uasset,55143,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Metallic.uasset,50975,source,Unreal asset
+Content/LevelPrototyping/Materials/MF_ProcGrid.uasset,48741,source,Unreal asset
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_01.uasset,48318,source,Unreal asset
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_03.uasset,47973,source,Unreal asset
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Streets_ground.uasset,44385,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_Metallic.uasset,42091,source,Unreal asset
+Content/LevelPrototyping/Materials/M_PrototypeGrid.uasset,40328,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Emissive.uasset,38666,source,Unreal asset
+Content/FPWeapon/Mesh/FirstPersonProjectileMesh.uasset,32063,source,Unreal asset
+Content/FirstPersonArms/Character/Materials/Functions/MF_Diffraction.uasset,32047,source,Unreal asset
+Content/FirstPerson/Blueprints/BP_FirstPersonPlayerController.uasset,31883,source,Unreal asset
+Content/MyAsset/Tokyo/Building1_mat.uasset,29482,source,Unreal asset
+Saved/SourceControl/UncontrolledChangelists.json,28893,generated,.json
+Content/MyAsset/Tokyo/Building2_mat.uasset,28531,source,Unreal asset
+Content/MyAsset/Tokyo/Building6_mat.uasset,27901,source,Unreal asset
+Saved/Logs/WorldPartition/StreamingGeneration-PIE_Level2_Tokyo-000055f8-2026-10-20T03.51.04.750Z.log,26210,generated,.log
+Saved/Logs/WorldPartition/StreamingGeneration-PIE_Level2_Tokyo-000055f8-2026-10-20T03.51.11.097Z.log,26210,generated,.log
+Content/MyAsset/Tokyo/Building8_mat.uasset,24777,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Building8_mat_Auto2.uasset,24777,generated,Unreal asset
+Content/MyAsset/Tokyo/Building5_mat.uasset,24048,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Building5_mat_Auto1.uasset,24048,generated,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Building5_mat_Auto2.uasset,24048,generated,Unreal asset
+Content/FirstPerson/Maps/FirstPersonMap.umap,22977,source,Unreal map
+Content/LevelPrototyping/Meshes/SM_ChamferCube.uasset,22332,source,Unreal asset
+Content/Level2_Tokyo.umap,22303,source,Unreal map
+Content/MyAsset/Shiba_Character/Shiba_Base_Shiba_Base_Belt.uasset,22277,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Shiba_Base_Shiba_Base_Belt_Auto1.uasset,22229,generated,Unreal asset
+Content/Level1.umap,22175,source,Unreal map
+Content/MyAsset/Tokyo/Building3_mat.uasset,22136,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Building3_mat_Auto2.uasset,22136,generated,Unreal asset
+Content/MyAsset/Tokyo/Building7_mat.uasset,21977,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Building7_mat_Auto1.uasset,21977,generated,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Building7_mat_Auto2.uasset,21977,generated,Unreal asset
+Content/MyAsset/Tokyo/Building4_mat.uasset,21852,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Building4_mat_Auto1.uasset,21852,generated,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Building4_mat_Auto2.uasset,21852,generated,Unreal asset
+Content/MyAsset/Tokyo/Car_mat.uasset,21703,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Car_mat_Auto2.uasset,21703,generated,Unreal asset
+Content/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_Metallic.uasset,21360,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_Metallic.uasset,21246,source,Unreal asset
+Content/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_Height.uasset,21043,source,Unreal asset
+Content/MyAsset/Tokyo/Floor_H_mat.uasset,20802,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Floor_H_mat_Auto2.uasset,20802,generated,Unreal asset
+Content/LevelPrototyping/Meshes/SM_Cylinder.uasset,20348,source,Unreal asset
+Content/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_10.uasset,19658,source,Unreal asset
+Content/LevelPrototyping/Meshes/SM_QuarterCylinder.uasset,17827,source,Unreal asset
+Content/FirstPersonArms/Character/Mesh/SK_Mannequin_Arms_PhysicsAsset.uasset,17332,source,Unreal asset
+Content/LevelPrototyping/Meshes/SM_Ramp.uasset,17169,source,Unreal asset
+Content/LevelPrototyping/Meshes/SM_Cube.uasset,17034,source,Unreal asset
+Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush,16894,generated,.ush
+Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush,16894,generated,.ush
+Content/MyAsset/Shiba_Character/mat_Shiba_Base.uasset,16762,source,Unreal asset
+Content/FirstPersonArms/Character/Materials/Instances/Manny/MI_Manny_02.uasset,15267,source,Unreal asset
+Content/FirstPerson/Blueprints/BP_FirstPersonGameMode.uasset,15234,source,Unreal asset
+Content/FirstPersonArms/Character/Materials/Instances/Manny/MI_Manny_01.uasset,13997,source,Unreal asset
+Config/DefaultInput.ini,13842,source,Config
+Content/FirstPersonArms/Character/Materials/Functions/ML_BaseColorFallOff.uasset,13735,source,Unreal asset
+Content/FirstPerson/Input/IMC_Default.uasset,13199,source,Unreal asset
+Content/LevelPrototyping/Materials/MI_PrototypeGrid_Gray.uasset,12785,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/3/BD/UX04VFXLEGSEHU48R570WO.uasset,12611,source,Unreal asset
+Content/__ExternalActors__/Level1/6/DW/IWNPGWPLA70WVGMC0XPV5X.uasset,12575,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/MX/R1GV431P5FDO08OFULRA01.uasset,12412,source,Unreal asset
+Content/LevelPrototyping/Materials/MI_PrototypeGrid_TopDark.uasset,11957,source,Unreal asset
+Content/LevelPrototyping/Materials/MI_PrototypeGrid_Gray_02.uasset,11922,source,Unreal asset
+Content/MyAsset/Tokyo/Building10_mat.uasset,11401,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/Tokyo/Building10_mat_Auto2.uasset,11401,generated,Unreal asset
+Content/MyAsset/Tokyo/Streets_groundMat.uasset,9670,source,Unreal asset
+Content/LevelPrototyping/Materials/M_Solid.uasset,9609,source,Unreal asset
+Content/LevelPrototyping/Textures/T_GridChecker_A.uasset,9600,source,Unreal asset
+Content/FPWeapon/Mesh/SK_FPGun_PhysicsAsset.uasset,9268,source,Unreal asset
+Content/FPWeapon/Mesh/SK_FPGun_Physics.uasset,9248,source,Unreal asset
+Saved/Autosaves/Game/MyAsset/mat_Shiba_Base_Auto1.uasset,9218,generated,Unreal asset
+Content/MyAsset/Tokyo/M_TokyoStreet_UVremapping_Building_01_Building1_mat_553DDDD646AD0F74A6A59FA957698F4E.uasset,8769,source,Unreal asset
+Content/FirstPersonArms/Animations/FP_Rifle_Shoot_Montage.uasset,8708,source,Unreal asset
+Content/LevelPrototyping/Materials/MI_Solid_Blue.uasset,8669,source,Unreal asset
+Content/FPWeapon/Mesh/SK_FPGun_Skeleton.uasset,8000,source,Unreal asset
+Content/FirstPersonArms/Character/Materials/Functions/ChromaticCurve.uasset,6431,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/2/4S/EFRPMJAVGC323GDJJ6VDP0.uasset,5493,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/7/N3/WY9FJ1I32HBDNATQ2NIT15.uasset,5487,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/0/KR/Z2VKXQK01OHP4WAO4I0K8Q.uasset,5312,source,Unreal asset
+Content/__ExternalActors__/Level1/1/BG/RRLOX1D6O8B99GQG2P9LD4.uasset,5276,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/ZU/PDQ0AB8RLNMVID876FD49G.uasset,5035,source,Unreal asset
+Content/FirstPersonArms/Character/Materials/Functions/CA_Mannequin.uasset,4993,source,Unreal asset
+Content/__ExternalActors__/Level1/6/92/TAF8EQS4HG1VS8NTSQ491G.uasset,4954,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/9/K3/6JDBPT96OVBTCKX4P1YHM6.uasset,4932,source,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/9/K3/6JDBPT96OVBTCKX4P1YHM6_Auto3.uasset,4932,generated,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/4/2P/E3SYETU85YXREJ140Y3MW1.uasset,4920,source,Unreal asset
+Content/__ExternalActors__/Level1/0/6D/FH29VLV2FVFBA2U72Y3RPU.uasset,4845,source,Unreal asset
+Content/__ExternalActors__/Level1/7/IN/EBQOBUD48ER8498KA5GULO.uasset,4845,source,Unreal asset
+Content/__ExternalActors__/Level1/9/B0/D5DIWOJK5HR3BJ6GAWUUON.uasset,4845,source,Unreal asset
+Content/__ExternalActors__/Level1/4/8N/WIIANQV6ZB5BQFPPJM6D0N.uasset,4844,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/C/K3/4PSOA2ZGOBVCFQFTYFIIN3.uasset,4834,source,Unreal asset
+Content/__ExternalActors__/Level1/C/D5/9GGKLZ7Y2YEL4PHFKPPK8D.uasset,4798,source,Unreal asset
+Content/__ExternalActors__/Level1/0/3Z/ILO00Y1OR6PFXYD3XW5DRP.uasset,4754,source,Unreal asset
+Content/__ExternalActors__/Level1/2/0L/GINCQDVIDDN8VWT76ZSQQF.uasset,4754,source,Unreal asset
+Content/__ExternalActors__/Level1/4/UR/OIZAPZ3Y36BM3QJJWNW2SV.uasset,4754,source,Unreal asset
+Content/__ExternalActors__/Level1/4/Z1/7KREDF2KFE64QELA4XHWTQ.uasset,4754,source,Unreal asset
+Content/__ExternalActors__/Level1/6/OC/69TIAOBQOZ1ENF0FTRJ7CN.uasset,4754,source,Unreal asset
+Content/__ExternalActors__/Level1/8/NB/I17NUDWXDEE8CMG11VNPVD.uasset,4754,source,Unreal asset
+Content/__ExternalActors__/Level1/A/ED/U4R6W9ZYWMH2MQOUVPVBZ4.uasset,4754,source,Unreal asset
+Content/__ExternalActors__/Level1/A/EN/4MQFVQZ0RAFOZ3XMRYLBM7.uasset,4754,source,Unreal asset
+Content/__ExternalActors__/Level1/B/0E/58ZKNT6RK3FTA9KL4AZ6CM.uasset,4754,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/8C/EAHCBN229IT8APJO305AH5.uasset,4752,source,Unreal asset
+Content/__ExternalActors__/Level1/7/OQ/2QTCHOK4STE9NXNO5DWNY8.uasset,4748,source,Unreal asset
+Content/__ExternalActors__/Level1/D/HO/6B5G8SVFABUJ2FJITKOIO2.uasset,4748,source,Unreal asset
+Content/__ExternalActors__/Level1/1/9R/EDWS4DQMQ4S7TDLKIDC0UN.uasset,4745,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/C/K5/GMQTUMKNCK94TPATZMR6SL.uasset,4700,source,Unreal asset
+Content/FirstPerson/Input/MobileControls.uasset,4690,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/0/WB/V4ALNTJYOVWM8BU452CKV5.uasset,4607,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/4/GP/JH9M97P5PGEMR04CXDZGF5.uasset,4570,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/OD/YPSPM063O6XAJVKSDHY2JX.uasset,4546,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/3M/4ATOKH0ZGPCVBS85MPKAXK.uasset,4546,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/P8/0GJ9TLQE2YKOIFZ6YHG33H.uasset,4546,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/SZ/D1AHM62WL9TXSNPYQDXQMZ.uasset,4545,source,Unreal asset
+Content/__ExternalActors__/Level1/4/61/Z8SIKM4MQKJL2QJGO8YRYH.uasset,4537,source,Unreal asset
+Content/__ExternalActors__/Level1/C/WO/SCUWNDE3EDG3LLYEKZR3HU.uasset,4537,source,Unreal asset
+Content/__ExternalActors__/Level1/C/XS/ZRCD0GY62T5O01N510NQDL.uasset,4537,source,Unreal asset
+Content/__ExternalActors__/Level1/D/1Y/QYAQKKEF244KE6YDJ4IN8X.uasset,4537,source,Unreal asset
+Content/__ExternalActors__/Level1/7/I9/N5GRAAELWQEPSVUBAO5CQA.uasset,4535,source,Unreal asset
+Content/__ExternalActors__/Level1/8/JS/RVRYK8QSA1BRVTDY39BD4A.uasset,4535,source,Unreal asset
+Content/__ExternalActors__/Level1/A/TQ/8LTGO2DKMFT8HR8J4RA3RT.uasset,4535,source,Unreal asset
+Content/__ExternalActors__/Level1/C/BA/RI2IPU9HIU8KJWRLOSJ3MZ.uasset,4535,source,Unreal asset
+Content/__ExternalActors__/Level1/E/DO/W0VDIIXKSQYT8Q07UHVSDC.uasset,4535,source,Unreal asset
+Content/__ExternalActors__/Level1/E/Y7/EOTAX3I7NE0K8QPDP39AV3.uasset,4535,source,Unreal asset
+Content/__ExternalActors__/Level1/5/98/E1JCSVHE84KH03D7IWV3OR.uasset,4534,source,Unreal asset
+Content/__ExternalActors__/Level1/A/E7/03XTDXDSEQ49XJVJ3SNCVK.uasset,4529,source,Unreal asset
+Content/__ExternalActors__/Level1/2/NO/HKB993ASS51PK4BHIG63JR.uasset,4477,source,Unreal asset
+Content/__ExternalActors__/Level1/4/OE/TMEOPA5988M57C3BBLL6DQ.uasset,4477,source,Unreal asset
+Content/__ExternalActors__/Level1/A/GQ/PIPKCSAAYLAB42XDR7G6NE.uasset,4477,source,Unreal asset
+Content/__ExternalActors__/Level1/B/XP/JM4M9B42JY92MTHEFQY0CA.uasset,4477,source,Unreal asset
+Content/__ExternalActors__/Level1/C/2R/VC7LZO2SFV636QRX753KLW.uasset,4477,source,Unreal asset
+Content/__ExternalActors__/Level1/1/YR/VACT4DCEQ3HI186JQHRQWI.uasset,4475,source,Unreal asset
+Content/__ExternalActors__/Level1/2/XD/P2T2IML7L5D52OY400KNTQ.uasset,4475,source,Unreal asset
+Content/__ExternalActors__/Level1/8/DK/X1L4NOZKDCQT7JE98M011T.uasset,4475,source,Unreal asset
+Content/__ExternalActors__/Level1/9/HQ/J7LF9C0UDK3GQQGUWWATQ3.uasset,4475,source,Unreal asset
+Content/__ExternalActors__/Level1/E/MA/WMTXWOQIHAF1XTVY2IJ1L8.uasset,4474,source,Unreal asset
+Content/__ExternalActors__/Level1/1/9L/51D5QL6N73U3Y4NCTM4VI4.uasset,4473,source,Unreal asset
+Content/__ExternalActors__/Level1/1/A3/QK1CSGFT1S8M5MNC8171DT.uasset,4472,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/0/NB/NWWEVRQSGT6ARVZ8HQLCM9.uasset,4451,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/QL/31H7DJTVWEX04CCMX5U1SN.uasset,4451,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/YY/ZEL6NJUQJU43LAD9X3NXTT.uasset,4451,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/4/PT/ZXUQMNLL9GZ2UNQ5D0R4A4.uasset,4451,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/WS/X084A70TPBKFLJDCV2U5PN.uasset,4451,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/CF/ZNIOCRD90Z70MMV9NMW778.uasset,4451,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/Y4/KY9ZXT77SAVGWBRTNCFCSC.uasset,4451,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/91/64ROQWZ22CQVFJMU4XABML.uasset,4451,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/YQ/KT6JL4FVCNJJ9VFOCSF32J.uasset,4451,source,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/9/K3/6JDBPT96OVBTCKX4P1YHM6_Auto1.uasset,4451,generated,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/GI/GZM47KS5FPIQH5TLSYC1ME.uasset,4449,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/F/2F/0SPQG8P507LI9VUAFG20OA.uasset,4449,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/C8/Z38FT77DKZLKDXTQ7PZNM4.uasset,4442,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/8/96/KZAG1K5J8SG34J4P7TRK34.uasset,4436,source,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/8/96/KZAG1K5J8SG34J4P7TRK34_Auto1.uasset,4436,generated,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/6/WB/JUCY7LD1MXCRF8IPVV0CU2.uasset,4435,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/8/74/0D49Q0OI3DDXF0J7GVQ6EB.uasset,4435,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/9/6M/3BK64I0GM5MUN2C7BHP2B5.uasset,4435,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/D/W6/GWJOUDOD01W81II3YN06U8.uasset,4435,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/E/1N/0PMQSLJZMWUK2QMWEIC08R.uasset,4435,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/E/OP/JTTXAJ9AJTKEX851HM8ZKT.uasset,4435,source,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/4/2P/E3SYETU85YXREJ140Y3MW1_Auto1.uasset,4435,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/6/WB/JUCY7LD1MXCRF8IPVV0CU2_Auto1.uasset,4435,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/8/74/0D49Q0OI3DDXF0J7GVQ6EB_Auto1.uasset,4435,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/9/6M/3BK64I0GM5MUN2C7BHP2B5_Auto1.uasset,4435,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/D/W6/GWJOUDOD01W81II3YN06U8_Auto1.uasset,4435,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/E/1N/0PMQSLJZMWUK2QMWEIC08R_Auto1.uasset,4435,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/E/OP/JTTXAJ9AJTKEX851HM8ZKT_Auto1.uasset,4435,generated,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/0/PV/DCP220PRJMOAAAEYIFAA9J.uasset,4429,source,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/0/PV/DCP220PRJMOAAAEYIFAA9J_Auto1.uasset,4429,generated,Unreal asset
+Content/__ExternalActors__/Level1/4/WZ/1U9DBRGOJMUP2E0OC4227E.uasset,4423,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/4/2K/4VNK1NE90AF6DLLBQEGFJ1.uasset,4397,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/3/3N/XCOGXEXGJH5GU5JRGNKAIX.uasset,4395,source,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/3/3N/XCOGXEXGJH5GU5JRGNKAIX_Auto1.uasset,4395,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/AI/0XWE3RNM2XQC0ST1KXG02O_Auto1.uasset,4376,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/AI/0XWE3RNM2XQC0ST1KXG02O_Auto2.uasset,4376,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/D/0T/OANZ04IFC23OQ34KQQHH87_Auto1.uasset,4374,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/FG/WT6CCJ0C4XOPCHSSQ1NINZ_Auto2.uasset,4372,generated,Unreal asset
+Content/__ExternalActors__/Level1/8/8Y/JS4UFJ860S0Q93UFH2CX6F.uasset,4363,source,Unreal asset
+Content/__ExternalActors__/Level1/C/K9/26ZFR9NOFEJHBKRCWGEJJ2.uasset,4363,source,Unreal asset
+Content/__ExternalActors__/Level1/0/YZ/9DEU104ZOZQT3H69KJ2QA5.uasset,4361,source,Unreal asset
+Content/__ExternalActors__/Level1/A/U9/FDNN29ANY53IBJVQMPTHSY.uasset,4360,source,Unreal asset
+Content/__ExternalActors__/Level1/D/7H/3N7QH0FKMUVLR0RIXP1VDR.uasset,4358,source,Unreal asset
+Content/__ExternalActors__/Level1/4/8V/URGAVYQD5Z7ZYCAA9T77FO.uasset,4356,source,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/FG/WT6CCJ0C4XOPCHSSQ1NINZ_Auto1.uasset,4356,generated,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/2/1L/ZGHRGFYCS5DEV26MFWFISV.uasset,4291,source,Unreal asset
+Saved/Autosaves/Game/__ExternalActors__/Level2_Tokyo/2/1L/ZGHRGFYCS5DEV26MFWFISV_Auto4.uasset,4291,generated,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/D/0T/OANZ04IFC23OQ34KQQHH87.uasset,4283,source,Unreal asset
+Content/__ExternalActors__/Level1/B/4G/SSL3VYUVLSD3HZADEHWVXC.uasset,4260,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/0/7P/QZX5AESKLO855EVPT5JU20.uasset,4259,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/51/6JKB4DNGJP09QUHY23FHRV.uasset,4259,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/DD/654T6CAPVSXAN1LXEX71EI.uasset,4259,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/EF/G3O7YJR3QU51OHQGRYB635.uasset,4259,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/5X/6EW8RE9VA2GGHRWK614FCI.uasset,4257,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/DF/1GID8P6B00XRWKYCXU7HT1.uasset,4257,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/6K/53TOYTOLDEUBMS5SLUFP3V.uasset,4257,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/OJ/9MHHMH0XHVZ04YDZ7NPC32.uasset,4257,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/Q2/TOKV0KMMZ7RIQ78R0UEDQL.uasset,4257,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/RJ/Z7CLKO8GGJ7RXH5PUAF4T4.uasset,4257,source,Unreal asset
+Content/__ExternalActors__/Level1/4/1F/RPJ6QI72BA4MP1EIZBXD6Q.uasset,4256,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/HC/FI3CQDKJY4J00D2B21FYQZ.uasset,4251,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/JT/XIHYQ8ZTVL6F9GCUZX1AQ2.uasset,4199,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/DI/1JZHHCOBVQ2F5XRUWSES1X.uasset,4199,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/7Z/7EHFAZ5HVWXAWQ04QO5TH0.uasset,4199,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/JW/IY5R6I5N0YWU9LYWKXFXH9.uasset,4199,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/2W/U0XT0R08XQA6C15NK8ILFA.uasset,4199,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/63/MG6FOV6QQX2CAZCGF7O9MM.uasset,4197,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/4/G2/DXY1ROMU8NVTUPH999VNGV.uasset,4197,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/80/RCXALNT3NG94XMV0V6D4XE.uasset,4197,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/CW/6HT16P8P5RAXNJG3EVYWE9.uasset,4197,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/0O/4IRR0TBO7VGKMMYSZRQTB1.uasset,4196,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/XJ/HL558UUAGCS9HVVOI0S7PX.uasset,4195,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/UE/YUZ9741T50O1SYRX90OB0S.uasset,4194,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/2J/R4MRTH8FEAO7ML1BCJFIZ2.uasset,4145,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/80/QQN0UFFAA797E1UT4IMD29.uasset,4085,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/VP/FVTPO8KZ0WPMCSQLVJE6O9.uasset,4085,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/0/0M/LYKU8MRWM4BO3O1FDZBG2U.uasset,4083,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/CP/XRLOR3HVYVHJA3N9PKGXZH.uasset,4082,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/AJ/2XZ3RUK0LFB63FVNQE7P5R.uasset,4080,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/L5/1ZJ54FMA0DAL3I2Q8RFAIB.uasset,4078,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/Z7/W1SXRCM1KAKBJOIZDLHZ47.uasset,4064,source,Unreal asset
+Content/__ExternalActors__/Level1/A/OC/428PQRRVRBJHWXQU9EAHZK.uasset,4021,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/B/JK/5DIHBO3LRFDEVOFRYBN3JG.uasset,4000,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/AI/0XWE3RNM2XQC0ST1KXG02O.uasset,3982,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/8/GN/QUVD8A8HIIMER5DP5A83AJ.uasset,3948,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/D/ZV/HAZL2WWEAWV4Y5M3G9RXVN.uasset,3948,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/2/NM/F1G90FLPAEUWXQHECI3N1I.uasset,3942,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/D/X7/2HUUPKUTVA85R5YXQHPFT2.uasset,3942,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/3/NX/Q5JA7R1OYJGH2XMNDB1CHQ.uasset,3893,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/A/UR/J08JLI3ZABEBIIZ1UZHJAY.uasset,3893,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/B/XB/MH3IKTVGUFC3K5MIIJZ346.uasset,3893,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/0/7H/IWBRXDB0JCSI3HPCG5SJBR.uasset,3887,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/2/CV/UU0CI1SCERRGKZD2RIU231.uasset,3887,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/A/9Z/5I78ZSDZKQ20B5NKKNK5QK.uasset,3887,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/C/J1/R63AYSW3UJD5NAY42Z5L01.uasset,3887,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/D/NP/BSCB38K79OHVADQWULYLO6.uasset,3887,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/D/W3/CGEVNUQ2KPWB8M2P2SE6N1.uasset,3887,source,Unreal asset
+Content/__ExternalActors__/Level1/9/XB/O4DEANRGN1E4WY5AASEAMF.uasset,3861,source,Unreal asset
+Docs/NEOTOKYO_IMPLEMENTATION.md,3826,source,.md
+Content/__ExternalActors__/Level2_Tokyo/3/OK/ZTAD01AIRZAY367O0MAELJ.uasset,3783,source,Unreal asset
+Content/__ExternalActors__/Level1/3/WE/YYXB2UBFNWL7B7X47K262M.uasset,3747,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/RN/55P1SMQLAF7OK6300D5I8N.uasset,3746,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/4/1E/GGSHB9HTXG2IJU968CSM85.uasset,3680,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/8/SN/M26QMEBU7YCPH96NB3972Q.uasset,3673,source,Unreal asset
+Content/__ExternalActors__/Level1/3/WD/6U8BX78E31GXK4I94TT4MZ.uasset,3639,source,Unreal asset
+Content/__ExternalActors__/Level1/B/7N/APC0YEOJJTP8NN6M1PJPZP.uasset,3637,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/VO/VMN4G7K3NKKV6F8HTPHHDB.uasset,3601,source,Unreal asset
+Content/FirstPerson/Input/IMC_Weapons.uasset,3528,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/0/CL/381LM03PFI8AF9NED1SEV2.uasset,3378,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/0Z/5RQIHCZ9W3UXRGL4LTLQAK.uasset,3364,source,Unreal asset
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/0/GO/I8WEFD3RY9V3NVQLSU6QM4.uasset,3300,source,Unreal asset
+Tools/asset_budget_audit.py,2916,source,.py
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/4/CR/SRVPLA8UNZ8XIIP0E036DI.uasset,2580,source,Unreal asset
+Config/DefaultEngine.ini,2579,source,Config
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/D/0W/E1FKEGVKGOLM7HGLQPCIPO.uasset,2448,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/E/Z9/R89YQKLBTVCJDHWYIPFCNJ.uasset,2446,source,Unreal asset
+Content/__ExternalActors__/Level1/7/7H/SSCXSO2OD340AI25KSZW3I.uasset,2410,source,Unreal asset
+Content/__ExternalActors__/Level2_Tokyo/6/WX/6NJ7NMJWNGU6YP73HFMVWS.uasset,2402,source,Unreal asset
+Content/__ExternalActors__/Level1/D/W0/WS7QB85XFNASOP0MWAHMBW.uasset,2366,source,Unreal asset
+Saved/Autosaves/Game/__ExternalObjects__/FirstPerson/Maps/FirstPersonMap/A/59/VZRL68M5RRZDWIA5AGADDH_Auto1.uasset,2286,generated,Unreal asset
+Saved/Autosaves/Game/__ExternalObjects__/FirstPerson/Maps/FirstPersonMap/A/59/VZRL68M5RRZDWIA5AGADDH_Auto2.uasset,2286,generated,Unreal asset
+Content/__ExternalObjects__/Level2_Tokyo/A/5T/DB3HQ87YKY2CVVDPCLJGAE.uasset,2197,source,Unreal asset
+Content/__ExternalObjects__/Level2_Tokyo/5/L4/W4JTB2M5OBOQWWT6R07V63.uasset,2191,source,Unreal asset
+Content/__ExternalObjects__/Level1/B/DU/FXYRH3WUXMZ2TJ9TAZ8KC0.uasset,2155,source,Unreal asset
+Content/__ExternalObjects__/Level1/A/GW/GD03XPN33WCMZ3NRKO7BKB.uasset,2147,source,Unreal asset
+Content/__ExternalObjects__/Level1/2/1R/W3YGMAJRBX2KEAXATNP2DH.uasset,2143,source,Unreal asset
+Content/__ExternalObjects__/Level1/2/AF/GBU672XD6ATQQLD0P3I2GJ.uasset,2143,source,Unreal asset
+Content/__ExternalObjects__/Level1/1/FG/AEH91XPDS5UAAE1OWATGBQ.uasset,2141,source,Unreal asset
+Content/__ExternalObjects__/Level1/4/50/QFW67WODB4HC6U53N2NKZK.uasset,2141,source,Unreal asset
+Content/__ExternalObjects__/Level1/7/92/ZL60DPHMLB12M2OXB2LINJ.uasset,2141,source,Unreal asset
+Content/__ExternalObjects__/Level1/8/ET/ZVHZGWD5PAO3JISTVTT46U.uasset,2141,source,Unreal asset
+Content/__ExternalObjects__/Level1/B/VE/FQRG4NM306F2CI8XUH9DQW.uasset,2137,source,Unreal asset
+Content/__ExternalObjects__/FirstPerson/Maps/FirstPersonMap/6/2R/TKXMGQLWGTB6FEH6EYY7NK.uasset,1989,source,Unreal asset
+Content/__ExternalObjects__/FirstPerson/Maps/FirstPersonMap/3/9Y/O1HBCAIOGYKE5W89K0N3EC.uasset,1981,source,Unreal asset
+Content/__ExternalObjects__/FirstPerson/Maps/FirstPersonMap/E/2M/ESWAVQBPX1XK2OH2YGVZCM.uasset,1977,source,Unreal asset
+Content/__ExternalObjects__/FirstPerson/Maps/FirstPersonMap/E/ZB/64YLC9YROSMO90SC5KR0PE.uasset,1977,source,Unreal asset
+Content/__ExternalObjects__/FirstPerson/Maps/FirstPersonMap/7/ZX/JUGNISA5MV8V8FE530PDPQ.uasset,1975,source,Unreal asset
+Content/__ExternalObjects__/FirstPerson/Maps/FirstPersonMap/8/9P/KRNGZ1PU2Y3ACDDE2D2XC5.uasset,1975,source,Unreal asset
+Content/__ExternalObjects__/FirstPerson/Maps/FirstPersonMap/A/JH/8TTAOMHN06NOHWGDJXKH1N.uasset,1975,source,Unreal asset
+Content/__ExternalObjects__/FirstPerson/Maps/FirstPersonMap/D/PH/WQFJJGR81PTWACYGUC1CP5.uasset,1975,source,Unreal asset
+Content/FirstPerson/Input/Actions/IA_Jump.uasset,1808,source,Unreal asset
+Content/FirstPerson/Input/Actions/IA_Shoot.uasset,1598,source,Unreal asset
+Content/FirstPerson/Input/Actions/IA_Look.uasset,1454,source,Unreal asset
+Content/FirstPerson/Input/Actions/IA_Move.uasset,1454,source,Unreal asset
+Saved/Config/WorldState/509037242.json,966,generated,.json
+Saved/Config/WorldState/275910393.json,950,generated,.json
+Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/V3/ICWLYCF62EJ63XTK5ZSZWV.uasset,849,source,Unreal asset
+Saved/Config/WindowsEditor/GameUserSettings.ini,802,generated,Config
+.gitignore,362,source,(none)
+Saved/Config/WorldState/3005234524.json,254,generated,.json
+Config/DefaultEditor.ini,250,source,Config
+Intermediate/ReimportCache/3688439234.bin,247,generated,.bin
+L1.uproject,227,source,Project
+Saved/Config/CrashReportClient/UECC-Windows-BD864EDC44DC26B4717FD8BA6638AC2A/CrashReportClient.ini,160,generated,Config
+Saved/Crashes/UECC-Windows-6DA41E234F6EF26762BABEB18CE1DDEE_0000/CrashReportClient.ini,160,generated,Config
+Intermediate/Config/CoalescedSourceConfigs/GameUserSettings.ini,137,generated,Config
+Config/DefaultGame.ini,136,source,Config
+Saved/Autosaves/PackageRestoreData.json,96,generated,.json
+Intermediate/Config/CoalescedSourceConfigs/Crypto.ini,74,generated,Config
+Intermediate/Config/CoalescedSourceConfigs/InternationalizationExport.ini,74,generated,Config
+Intermediate/Config/CoalescedSourceConfigs/LocalizationServiceSettings.ini,74,generated,Config
+Intermediate/Config/CoalescedSourceConfigs/ObjectMixerSerializedData.ini,74,generated,Config
+Intermediate/Config/CoalescedSourceConfigs/TranslationPickerSettings.ini,74,generated,Config
+Intermediate/Config/CoalescedSourceConfigs/UnrealInsightsSessionBrowserSettings.ini,74,generated,Config
+Intermediate/Config/CoalescedSourceConfigs/UnrealInsightsSettings.ini,74,generated,Config
+Config/DefaultEditorPerProjectUserSettings.ini,70,source,Config
+Saved/Config/WindowsEditor/Editor.ini,54,generated,Config
+Intermediate/PipInstall/extra_urls.txt,0,generated,.txt
+Intermediate/PipInstall/merged_requirements.in,0,generated,.in
+Intermediate/PipInstall/pyreqs_plugins.list,0,generated,.list
+Intermediate/PipInstall/Lib/site-packages/plugin_site_package.pth,0,generated,.pth

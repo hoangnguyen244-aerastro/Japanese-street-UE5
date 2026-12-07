@@ -1,0 +1,11 @@
+{
+  "platform_actor": "NT_DIAGNOSTIC_SPAWN_PLATFORM",
+  "player_start_xyz_cm": [
+    900.0,
+    850.0,
+    92.012604
+  ],
+  "platform_top_z_cm": -47.987396000000004,
+  "size_xy_cm": 600.0,
+  "note": "Not production collision. Remove the actor after test."
+}

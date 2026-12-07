@@ -1,0 +1,213 @@
+{
+  "world": "/Game/Level2_Tokyo.Level2_Tokyo",
+  "scope": "Loaded actors only; World Partition unloaded cells excluded",
+  "loaded_actor_count": 40,
+  "player_starts": [
+    {
+      "actor": "PlayerStart",
+      "class": "PlayerStart",
+      "location_cm": {
+        "x": 900.0,
+        "y": 850.0,
+        "z": 92.013
+      }
+    }
+  ],
+  "street_mesh_settings": {
+    "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Streets_ground",
+    "loadable": true,
+    "body_setup_available": true,
+    "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "matching_street_components": [
+    {
+      "actor": "TokyoStreet_UVremapping_Streets_ground",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "actor_scale": "<Struct 'Vector' (0x0000027A59B83350) {x: 100.000000, y: 100.000000, z: 100.000000}>",
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Streets_ground",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    }
+  ],
+  "other_ground_named_components": [
+    {
+      "actor": "TokyoStreet_UVremapping_Building_10",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_10",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    },
+    {
+      "actor": "TokyoStreet_UVremapping_Car",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Car",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    },
+    {
+      "actor": "TokyoStreet_UVremapping_Car2",
+      "actor_location_cm": {
+        "x": 1410.0,
+        "y": -2850.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Car",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    },
+    {
+      "actor": "TokyoStreet_UVremapping_Building_01",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_01",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    },
+    {
+      "actor": "TokyoStreet_UVremapping_Building_03",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_03",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    },
+    {
+      "actor": "TokyoStreet_UVremapping_Building_04",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_04",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    },
+    {
+      "actor": "TokyoStreet_UVremapping_Building_05",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_05",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    },
+    {
+      "actor": "TokyoStreet_UVremapping_Building_06",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_06",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    },
+    {
+      "actor": "TokyoStreet_UVremapping_Building_08",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_08",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    },
+    {
+      "actor": "TokyoStreet_UVremapping_Building_07",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_07",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    },
+    {
+      "actor": "TokyoStreet_UVremapping_Building_02",
+      "actor_location_cm": {
+        "x": 900.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "component": "StaticMeshComponent0",
+      "mesh": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_02",
+      "collision_profile": "BlockAll",
+      "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>",
+      "visible": "True",
+      "mobility": "<ComponentMobility.STATIC: 0>"
+    }
+  ],
+  "interpretation": {
+    "no_street_components": "Load World Partition region or inspect alternate mesh/actor in Outliner.",
+    "no_player_starts": "PIE may spawn at editor camera or use other gameplay logic.",
+    "collision_still_fails": "Check active GameMode pawn capsule and spawn position in PIE."
+  },
+  "read_only": true
+}
