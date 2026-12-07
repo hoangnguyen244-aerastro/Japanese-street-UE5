@@ -186,6 +186,9 @@ def render_movie(seq):
     output = config.find_or_add_setting_by_class(unreal.MoviePipelineOutputSetting)
     output.set_editor_property("output_directory", unreal.DirectoryPath(path=FRAMES))
     output.set_editor_property("file_name_format", "NT_{frame_number}")
+    output.set_editor_property("zero_pad_frame_numbers", 4)
+    output.set_editor_property("use_custom_frame_rate", True)
+    output.set_editor_property("output_frame_rate", unreal.FrameRate(numerator=FPS, denominator=1))
     output.set_editor_property(
         "output_resolution", unreal.IntPoint(x=RENDER_WIDTH, y=RENDER_HEIGHT))
     output.set_editor_property("override_existing_output", False)
