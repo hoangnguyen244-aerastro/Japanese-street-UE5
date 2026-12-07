@@ -235,9 +235,15 @@ def create_sequence(route):
     track = camera_binding.add_track(unreal.MovieScene3DTransformTrack)
     section = track.add_section()
     section.set_range(0, FRAME_COUNT)
-    channels = section.get_channels()
-    if len(channels) < 9:
-        raise RuntimeError("Expected 9 transform channels, got {}".format(len(channels)))
+    # UE5.4 SequencerScripting exposes get_all_channels, NOT get_channels.
+    # Both an instance method and the extension-library form are documented.
+    if hasattr(section, "get_all_channels"):
+        channels = list(section.get_all_channels())
+    else:
+        channels = list(unreal.MovieSceneSectionExtensions.get_all_channels(section))
+    if len(channels) != 9:
+        raise RuntimeError("Expected 9 transform channels, got {}: {}".format(
+            len(channels), [str(ch.get_editor_property("channel_name")) for ch in channels]))
     # X, Y, Z, Roll, Pitch, Yaw, ScaleX, ScaleY, ScaleZ.
     for index in range(6, 9):
         channels[index].set_default(1.0)
