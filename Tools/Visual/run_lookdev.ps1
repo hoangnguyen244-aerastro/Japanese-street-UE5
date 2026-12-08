@@ -47,11 +47,49 @@ Write-Host "Engine : $ue"
 Write-Host "Output : $renderDir"
 Write-Host 'Phase 1: saving look development PP volume in the current Git feature branch'
 $applyReport = Join-Path $root 'Saved\NeoTokyoAudit\visual_upgrade_applied.json'
+$diagnosticPath = Join-Path $renderDir 'phase1_diagnostics.json'
+$engineLog = Join-Path $root 'Saved\Logs\L1.log'
 if (Test-Path -LiteralPath $applyReport) { Remove-Item -LiteralPath $applyReport -Force }
+$phaseStart = Get-Date
+$phaseResult = [ordered]@{
+  stage = 'starting'
+  engine_path = $ue
+  python_script = $lookScript
+  engine_log = $engineLog
+  started_at = $phaseStart.ToString('o')
+}
+$phaseResult | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $diagnosticPath -Encoding UTF8
+if (-not (Test-Path -LiteralPath $lookScript -PathType Leaf)) {
+  throw "LookDev Python source missing: $lookScript"
+}
 & $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$lookScript" '-log'
-if (-not (Test-Path -LiteralPath $applyReport)) { throw 'LookDev report missing. See Saved\Logs\L1.log.' }
+$phaseResult.exit_code = $LASTEXITCODE
+$phaseResult.finished_at = (Get-Date).ToString('o')
+if (-not (Test-Path -LiteralPath $applyReport)) {
+  $phaseResult.stage = 'python_report_missing'
+  if (Test-Path -LiteralPath $engineLog) {
+    $lines = @(Get-Content -LiteralPath $engineLog -Tail 160 -ErrorAction SilentlyContinue)
+    $phaseResult.log_tail = @($lines)
+    $phaseResult.matches = @($lines | Where-Object {
+      $_ -match '(LogPython|Error:|Fatal|Traceback|ExecutePythonScript|NEOTOKYO|LogPluginManager)'
+    })
+    Write-Host '--- Recent UE startup/Python errors ---' -ForegroundColor Yellow
+    $phaseResult.matches | Select-Object -Last 25 | ForEach-Object { Write-Host $_ }
+  } else {
+    $phaseResult.log_tail = @('Unreal log file missing')
+  }
+  $phaseResult | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $diagnosticPath -Encoding UTF8
+  throw "LookDev Python script did not create its first status marker. Upload $diagnosticPath for diagnosis."
+}
 $result = Get-Content -Raw -LiteralPath $applyReport | ConvertFrom-Json
-if ($result.status -ne 'saved') { throw ("LookDev editor pass failed: " + $result.message) }
+$phaseResult.report_status = $result.status
+$phaseResult.stage = if ($result.status -eq 'saved') { 'saved' } else { 'python_error' }
+if ($result.message) { $phaseResult.message = [string]$result.message }
+$phaseResult | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $diagnosticPath -Encoding UTF8
+if ($result.status -ne 'saved') {
+  throw ("LookDev editor pass failed in phase '" + $result.status + "': " + $result.message)
+}
+Write-Host 'Phase 1 saved, continuing to render.'
 
 Write-Host 'Phase 2: original moving camera, enhanced MRQ profile.'
 & $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$entry" '-log'
