@@ -19,14 +19,20 @@ if (Get-Process -Name 'UnrealEditor' -ErrorAction SilentlyContinue) {
     throw 'Please close Unreal Editor before automated look development.'
 }
 
-$ueCandidates = @(
+# Force an ARRAY even when only one installation exists.
+# PowerShell otherwise unwraps the single path into a scalar string:
+# indexing [0] on that string returns just 'C' rather than the path!
+$ueCandidates = @(@(
     $env:UE_EDITOR_EXE,
     'C:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe',
     'D:\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe',
     'D:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe'
-) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
-if (-not $ueCandidates) { throw 'UE5.4 UnrealEditor.exe not found. Set UE_EDITOR_EXE.' }
-$ue = $ueCandidates[0]
+) | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) })
+if ($ueCandidates.Count -eq 0) { throw 'UE5.4 UnrealEditor.exe not found. Set UE_EDITOR_EXE.' }
+$ue = [string]$ueCandidates[0]
+if (-not (Test-Path -LiteralPath $ue -PathType Leaf)) {
+    throw "Invalid Unreal executable path selected: $ue"
+}
 if (-not (Test-Path -LiteralPath $runRoot)) { New-Item -ItemType Directory -Force -Path $runRoot | Out-Null }
 $runId = 'Lookdev_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
 $renderDir = Join-Path $runRoot $runId
@@ -40,8 +46,9 @@ Write-Host "Project: $uproject"
 Write-Host "Engine : $ue"
 Write-Host "Output : $renderDir"
 Write-Host 'Phase 1: saving look development PP volume in the current Git feature branch'
-& $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$lookScript" '-log'
 $applyReport = Join-Path $root 'Saved\NeoTokyoAudit\visual_upgrade_applied.json'
+if (Test-Path -LiteralPath $applyReport) { Remove-Item -LiteralPath $applyReport -Force }
+& $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$lookScript" '-log'
 if (-not (Test-Path -LiteralPath $applyReport)) { throw 'LookDev report missing. See Saved\Logs\L1.log.' }
 $result = Get-Content -Raw -LiteralPath $applyReport | ConvertFrom-Json
 if ($result.status -ne 'saved') { throw ("LookDev editor pass failed: " + $result.message) }
