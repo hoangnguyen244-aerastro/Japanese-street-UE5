@@ -19,6 +19,7 @@ DURATION_SECONDS = 180
 FRAME_COUNT = FPS * DURATION_SECONDS
 RENDER_WIDTH = 1280
 RENDER_HEIGHT = 720
+FOCAL_LENGTH_MM = 20.0
 FOCAL_LENGTH_MM = 20.0  # Wide-angle: actual CineCamera lens, not merely an offset.
 
 OUTPUT = os.environ.get("NEOTOKYO_OUTPUT_DIR", os.path.join(
@@ -92,143 +93,107 @@ def _bounds_from_desc(desc):
 
 
 def choose_camera_route():
-    road_desc, descriptor_count = _find_world_descriptors()
+    road_desc, spawn_desc, descriptor_count = _find_world_descriptors()
     bounds = _bounds_from_desc(road_desc)
-    actor_api = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-    actors = list(actor_api.get_all_level_actors())
-    spawn = (900.0, 850.0, 92.013)  # Actual prior Level2_Tokyo log.
+    actors = list(unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors())
+    spawn = (900.0, 850.0, 92.013)
     for actor in actors:
         if isinstance(actor, unreal.PlayerStart):
             v = actor.get_actor_location()
             spawn = (float(v.x), float(v.y), float(v.z))
             break
-
     source = "world_partition_actor_descriptor"
     if bounds is None:
         for actor in actors:
             if "tokyostreet_uvremapping_streets_ground" in actor.get_actor_label().lower():
-                c, e = actor.get_actor_bounds(False)
-                bounds = ((c.x, c.y, c.z), (e.x, e.y, e.z))
+                cen, ext = actor.get_actor_bounds(False)
+                bounds = ((cen.x, cen.y, cen.z), (ext.x, ext.y, ext.z))
                 source = "loaded_actor_bounds"
                 break
-
-    # The user supplied a successful camera_route.json with these exact WP bounds.
-    # Use these ONLY as a fallback for this project if descriptor lookup fails.
     if bounds is None:
         source = "previously_measured_road_bounds"
         bounds = ((1391.6150, 1024.6700, 11.8200),
                   (2159.7650, 3998.3101, 14.0600))
-
     center, extent = bounds
     along_y = extent[1] >= extent[0]
     half_length = extent[1] if along_y else extent[0]
     half_width = extent[0] if along_y else extent[1]
     if not (500.0 <= half_length <= 50000.0 and half_width >= 100.0):
-        raise RuntimeError("Unreasonable street bounds; see camera_route.json")
-
-    # Traverse 92% of the road from one end to the other, leaving end margins
-    # for buildings or abruptly cut-off geometry in this compact environment.
-    midpoint = center[1] if along_y else center[0]
+        raise RuntimeError("Unexpected road dimensions")
+    mid = center[1] if along_y else center[0]
     margin = max(100.0, half_length * 0.08)
-    a = midpoint - half_length + margin
-    b = midpoint + half_length - margin
+    a, b = mid-half_length+margin, mid+half_length-margin
     spawn_axis = spawn[1] if along_y else spawn[0]
-    if abs(spawn_axis - b) < abs(spawn_axis - a):
-        a, b = b, a
+    if abs(spawn_axis-b) < abs(spawn_axis-a):
+        a,b = b,a
     forward = 1.0 if b > a else -1.0
     yaw_base = ((90.0 if forward > 0 else -90.0) if along_y
                 else (0.0 if forward > 0 else 180.0))
-
-    # Prefer the proven PlayerStart lane; its x=900 was captured from the game.
-    # Avoid blindly offsetting by 30% of huge *whole-scene* ground bounds.
     cross_center = center[0] if along_y else center[1]
     spawn_cross = spawn[0] if along_y else spawn[1]
-    lane = spawn_cross if abs(spawn_cross - cross_center) <= half_width * .70 else cross_center
-    # Camera around 1.7m above the street geometry. Not dependent on Pawn collision.
+    lane = spawn_cross if abs(spawn_cross - cross_center) <= half_width*.70 else cross_center
     eye_z = float(center[2] + extent[2] + 170.0)
-
-    # A slow dolly along the entire street with a small lateral shift and pan.
-    # Avoid large movements that may pass through storefronts in this narrow scene.
     route = []
     for index in range(13):
-        alpha = index / 12.0
-        frame = FRAME_COUNT - 1 if index == 12 else round(alpha * (FRAME_COUNT - 1))
-        axis = a + (b - a) * alpha
-        shift = 22.0 * math.sin(alpha * math.pi * 2.0)
-        cross = lane + shift
-        point = ((cross, axis, eye_z) if along_y
-                 else (axis, cross, eye_z))
-        yaw = yaw_base + 2.0 * math.sin(alpha * math.pi * 2.0)
-        pitch = -1.0 + 1.5 * math.sin(alpha * math.pi)
-        route.append((frame, point, pitch, yaw))
-
+        alpha = index/12.0
+        frame = FRAME_COUNT-1 if index == 12 else round(alpha*(FRAME_COUNT-1))
+        axis = a+(b-a)*alpha
+        cross = lane+22.0*math.sin(alpha*math.pi*2.0)
+        xyz = ((cross,axis,eye_z) if along_y else (axis,cross,eye_z))
+        yaw = yaw_base+2.0*math.sin(alpha*math.pi*2.0)
+        pitch = -1.0+1.5*math.sin(alpha*math.pi)
+        route.append((frame,xyz,pitch,yaw))
     report = {
-        "source": source,
-        "descriptor_count": descriptor_count,
-        "road_bounds_center_cm": list(center),
-        "road_bounds_half_extents_cm": list(extent),
-        "known_player_start_cm": list(spawn),
-        "focal_length_mm": FOCAL_LENGTH_MM,
-        "duration_seconds": DURATION_SECONDS,
-        "fps": FPS,
-        "frame_count": FRAME_COUNT,
-        "distance_cm": abs(b - a),
-        "requires_visual_review": True,
-        "route": [{"frame": t, "position_cm": list(p), "pitch": pitch,
-                   "yaw": yaw} for t, p, pitch, yaw in route]
+        "source":source,
+        "descriptor_count":descriptor_count,
+        "road_bounds_center_cm":list(center),
+        "road_bounds_half_extents_cm":list(extent),
+        "known_player_start_cm":list(spawn),
+        "focal_length_mm":FOCAL_LENGTH_MM,
+        "duration_seconds":DURATION_SECONDS,
+        "fps":FPS,
+        "frame_count":FRAME_COUNT,
+        "distance_cm":abs(b-a),
+        "requires_visual_review":True,
+        "route":[{"frame":t,"position_cm":list(p),"pitch":pitch,"yaw":yaw}
+                 for t,p,pitch,yaw in route]
     }
-    unreal.log("NEOTOKYO 3MIN route: {} cm, {} to {}".format(
-        report["distance_cm"], route[0][1], route[-1][1]))
     return route, report
 
 
 def create_wide_camera_binding(sequence):
-    """Build a configured camera in the Editor, then copy it into Sequencer.
-
-    UE5.4 can return a CineCameraActor spawnable *template* without a live
-    CineCameraComponent. We therefore configure a real temporary camera first
-    and use add_spawnable_from_instance, rather than trying to configure the
-    incomplete template returned by add_spawnable_from_class.
-    """
-    actor_api = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-    camera = actor_api.spawn_actor_from_class(
-        unreal.CineCameraActor,
-        unreal.Vector(0.0, 0.0, -100000.0),
-        transient=True)
+    """Use a real transient CineCamera; UE5.4 spawnable templates lack components."""
+    api = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    camera = api.spawn_actor_from_class(
+        unreal.CineCameraActor, unreal.Vector(0.0,0.0,-100000.0), transient=True)
     if camera is None:
-        raise RuntimeError("UE Editor failed to create temporary CineCameraActor")
+        raise RuntimeError("Could not construct temporary camera")
     try:
-        component = camera.get_cine_camera_component()
-        if component is None:
-            component = camera.get_component_by_class(unreal.CineCameraComponent)
-        if component is None:
-            raise RuntimeError("Temporary CineCameraActor has no camera component")
-
-        filmback = component.get_editor_property("filmback")
+        comp = camera.get_cine_camera_component()
+        if comp is None:
+            comp = camera.get_component_by_class(unreal.CineCameraComponent)
+        if comp is None:
+            raise RuntimeError("CineCamera component missing")
+        filmback = comp.get_editor_property("filmback")
         filmback.sensor_width = 36.0
         filmback.sensor_height = 20.25
-        component.set_editor_property("filmback", filmback)
-        # Enforce a lens range that includes the requested 20 mm.
-        lens = component.get_editor_property("lens_settings")
+        comp.set_editor_property("filmback",filmback)
+        lens = comp.get_editor_property("lens_settings")
         lens.min_focal_length = min(float(lens.min_focal_length), FOCAL_LENGTH_MM)
         lens.max_focal_length = max(float(lens.max_focal_length), FOCAL_LENGTH_MM)
-        component.set_editor_property("lens_settings", lens)
-        component.set_editor_property("current_focal_length", FOCAL_LENGTH_MM)
-        component.set_editor_property("current_aperture", 5.6)
-        actual = float(component.get_editor_property("current_focal_length"))
-        if abs(actual - FOCAL_LENGTH_MM) > 0.1:
-            raise RuntimeError("Unable to set wide camera focal length: {} mm".format(actual))
-
+        comp.set_editor_property("lens_settings",lens)
+        comp.set_editor_property("current_focal_length",FOCAL_LENGTH_MM)
+        comp.set_editor_property("current_aperture",5.6)
+        actual = float(comp.get_editor_property("current_focal_length"))
+        if abs(actual-FOCAL_LENGTH_MM)>0.1:
+            raise RuntimeError("20mm focal length failed: {}".format(actual))
         binding = unreal.MovieSceneSequenceExtensions.add_spawnable_from_instance(
             sequence, camera)
         if binding is None:
-            raise RuntimeError("Failed to add configured CineCameraActor as spawnable")
-        unreal.log("NEOTOKYO: camera instance copied into Sequencer, lens={}mm".format(actual))
+            raise RuntimeError("Cannot create camera spawnable binding")
         return binding
     finally:
-        # The LevelSequence holds its own template. The temporary actor should
-        # not remain in Level2_Tokyo or be saved with the world.
-        actor_api.destroy_actor(camera)
+        api.destroy_actor(camera)
 
 
 def create_sequence(route):
