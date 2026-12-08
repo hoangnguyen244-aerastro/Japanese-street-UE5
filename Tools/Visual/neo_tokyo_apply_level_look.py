@@ -39,8 +39,40 @@ try:
 
     report("level_loaded", world=world.get_path_name())
     actor_api = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+
+    # In a World Partition level an existing PP actor may be unloaded.
+    # Load its descriptor before searching; otherwise reruns can create duplicates.
+    pp_desc_count = 0
+    try:
+        lib = unreal.WorldPartitionBlueprintLibrary
+        descs = list(lib.get_actor_descs() or [])
+        pp_descs = []
+        for desc in descs:
+            fragments = []
+            for field in ("label", "name", "actor_label", "actor_name"):
+                try:
+                    fragments.append(str(desc.get_editor_property(field)))
+                except Exception:
+                    pass
+            if LABEL.lower() in " ".join(fragments).lower():
+                pp_descs.append(desc)
+        pp_desc_count = len(pp_descs)
+        if pp_desc_count > 1:
+            raise RuntimeError("Multiple lookdev PP actor descriptors found.")
+        if pp_desc_count == 1:
+            lib.load_actors([pp_descs[0].get_editor_property("guid")])
+            unreal.log("NEOTOKYO LOOKDEV: requested existing PP actor load")
+    except RuntimeError:
+        raise
+    except Exception as desc_err:
+        unreal.log_warning("NeoTokyo: PP descriptor lookup unavailable: {}".format(desc_err))
+
     actors = list(actor_api.get_all_level_actors())
     existing = [a for a in actors if a.get_actor_label() == LABEL]
+    if pp_desc_count == 1 and not existing:
+        raise RuntimeError(
+            "Existing PostProcess actor is stored in World Partition but could "
+            "not be loaded. Refusing to duplicate. Review descriptor/cell state.")
     if len(existing) > 1:
         raise RuntimeError("Multiple lookdev volumes found, refusing to modify.")
     if existing:
@@ -86,8 +118,12 @@ try:
         unreal.log_warning("NeoTokyo wet material pass skipped: {}".format(material_error))
 
     report("saving_level", material=material_report)
-    if not unreal.EditorLevelLibrary.save_current_level():
+    subsystem = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    if not subsystem.save_current_level():
         raise RuntimeError("Lookdev volume configured but level save reported failure.")
+    # External Actor packages (World Partition) may be separate from the .umap.
+    if not subsystem.save_all_dirty_levels():
+        raise RuntimeError("Saving dirty level/external actor packages failed.")
     report("saved", actor=LABEL, level=world.get_path_name(),
            changes={"bloom_intensity": 0.30, "auto_exposure_bias": -0.5,
                     "vignette_intensity": 0.24, "unbound": True},
