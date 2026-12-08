@@ -1,129 +1,144 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
-title NeoTokyo - UE5.4 Cinematic Render + MP4
+title NeoTokyo - 3 Minute Wide Cinematic + MP4
 cd /d "%~dp0"
 
-rem AUTOMATION: encode an existing 576-frame render first, otherwise render a
-rem new sequence in UE5.4 and then make a H.264 MP4 automatically.
-rem To force a fresh render instead, set NEOTOKYO_FORCE_RENDER=1.
+rem Unreal Engine 5.4.4 | 3 min | 1280x720 | 24 FPS | 4320 frames.
+rem No manual Unreal UI actions required.
+rem If a completed 4320-frame render exists with no MP4, encode it first.
+rem To force a new render, set NEOTOKYO_FORCE_RENDER=1 externally.
+
 set "PROJECT=%~dp0L1.uproject"
 set "SCRIPT=%~dp0Tools\Cinematic\neo_tokyo_build_and_render.py"
 set "RENDER_ROOT=%~dp0Saved\NeoTokyoRenders"
+set "EXPECTED_FRAMES=4320"
+set "LAST_FRAME=4319"
+set "FPS=24"
+set "VIDEO_NAME=NeoTokyo_WideStreet_3min.mp4"
+set "FFMPEG_READY="
 if not exist "%RENDER_ROOT%" mkdir "%RENDER_ROOT%"
 
 echo ============================================================
-echo NeoTokyo - 1 click UE5.4 moving camera and MP4 video
+echo  NEO TOKYO - 3 MIN WIDE-ANGLE MOVING CAMERA + MP4
 echo ============================================================
-echo Project: %PROJECT%
+echo Source: %PROJECT%
+echo Frames: %EXPECTED_FRAMES% at %FPS% FPS, resolution 1280x720
 echo.
 
-rem Reuse newest completed 24-second PNG render that does not have an MP4.
-rem This avoids rendering again just to create the requested video.
+rem Search newest-to-oldest for an unencoded complete 3-minute render.
+rem Never reuse the previous 576-frame / 24-second cinematic.
 if not "%NEOTOKYO_FORCE_RENDER%"=="1" (
   for /f "delims=" %%D in ('dir /b /ad /o-n "%RENDER_ROOT%" 2^>nul') do (
     if not defined REUSE_DIR (
-      if exist "%RENDER_ROOT%\%%D\Frames\NT_0000.png" if exist "%RENDER_ROOT%\%%D\Frames\NT_0575.png" if not exist "%RENDER_ROOT%\%%D\NeoTokyo_Flythrough.mp4" (
-        set "REUSE_DIR=%RENDER_ROOT%\%%D"
+      if exist "%RENDER_ROOT%\%%D\Frames\NT_0000.png" (
+        if exist "%RENDER_ROOT%\%%D\Frames\NT_4319.png" (
+          if not exist "%RENDER_ROOT%\%%D\%VIDEO_NAME%" (
+            set "REUSE_DIR=%RENDER_ROOT%\%%D"
+          )
+        )
       )
     )
   )
 )
 if defined REUSE_DIR (
   set "NEOTOKYO_OUTPUT_DIR=!REUSE_DIR!"
-  echo Found existing 576-frame PNG render:
-  echo !NEOTOKYO_OUTPUT_DIR!
-  echo No Unreal rerender is needed.
+  echo Found completed 3-minute frame sequence: !NEOTOKYO_OUTPUT_DIR!
+  echo UE5 render is skipped; encoding directly to MP4.
   goto :encode
 )
 
 if not exist "%PROJECT%" (
-  echo ERROR: L1.uproject was not found.
+  echo ERROR: Missing L1.uproject
   goto :failure
 )
 if not exist "%SCRIPT%" (
-  echo ERROR: Cinematic renderer not found. Pull the latest GitHub branch.
+  echo ERROR: Missing Tools\Cinematic\neo_tokyo_build_and_render.py
   goto :failure
 )
 
-rem Resolve Unreal Editor. UE_EDITOR_EXE can override the default paths.
+rem The default install location below matches the user's earlier screenshots.
 if not defined UE_EDITOR_EXE if exist "C:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe" set "UE_EDITOR_EXE=C:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe"
 if not defined UE_EDITOR_EXE if exist "D:\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe" set "UE_EDITOR_EXE=D:\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe"
 if not defined UE_EDITOR_EXE if exist "D:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe" set "UE_EDITOR_EXE=D:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe"
 if not defined UE_EDITOR_EXE (
-  echo ERROR: UnrealEditor.exe for UE5.4 not found. Set UE_EDITOR_EXE.
+  echo ERROR: UE5.4 UnrealEditor.exe not found. Set UE_EDITOR_EXE.
   goto :failure
 )
 if not exist "%UE_EDITOR_EXE%" (
-  echo ERROR: Unreal Editor missing at %UE_EDITOR_EXE%
+  echo ERROR: Invalid UE_EDITOR_EXE: %UE_EDITOR_EXE%
   goto :failure
 )
+
+rem Do not open a second Editor for this 6GB GPU laptop.
 tasklist /FI "IMAGENAME eq UnrealEditor.exe" 2>nul | find /I "UnrealEditor.exe" >nul
 if not errorlevel 1 (
-  echo ERROR: Close Unreal Editor before rendering a new sequence.
+  echo ERROR: Unreal Editor is open. Close it before rendering.
   goto :failure
 )
 
 for /f %%T in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set "RUN_ID=%%T"
 if not defined RUN_ID (
-  echo ERROR: Could not create timestamp for render directory.
+  echo ERROR: Could not create timestamp.
   goto :failure
 )
 set "NEOTOKYO_OUTPUT_DIR=%RENDER_ROOT%\%RUN_ID%"
 mkdir "%NEOTOKYO_OUTPUT_DIR%" 2>nul
+
 echo.
-echo Starting Unreal camera render at 1280x720, 24 FPS, 24 seconds...
+echo Starting UE5.4 3-minute render...
+echo Output: %NEOTOKYO_OUTPUT_DIR%
+echo Keep the computer powered on; do not close Unreal during rendering.
 "%UE_EDITOR_EXE%" "%PROJECT%" /Game/Level2_Tokyo -ExecutePythonScript="%SCRIPT%" -log
 set "UE_EXIT=%ERRORLEVEL%"
 
 if not exist "%NEOTOKYO_OUTPUT_DIR%\pipeline_status.json" (
-  echo ERROR: Unreal did not write pipeline_status.json. See Saved\Logs\L1.log.
+  echo ERROR: No pipeline_status.json found. Check Saved\Logs\L1.log.
   goto :failure
 )
 powershell -NoProfile -Command "$j=Get-Content -Raw -LiteralPath '%NEOTOKYO_OUTPUT_DIR%\pipeline_status.json' | ConvertFrom-Json; Write-Host ('Unreal stage: ' + $j.stage); if ($j.stage -ne 'render_finished' -or -not $j.success) {exit 1}"
 if errorlevel 1 (
-  echo ERROR: Movie Render Queue did not complete successfully.
+  echo ERROR: Unreal Movie Render Queue did not complete.
   goto :failure
 )
 if not "%UE_EXIT%"=="0" echo WARNING: Unreal exit code %UE_EXIT%.
-if not exist "%NEOTOKYO_OUTPUT_DIR%\Frames\NT_0575.png" (
-  echo ERROR: Missing last rendered PNG frame NT_0575.png.
+if not exist "%NEOTOKYO_OUTPUT_DIR%\Frames\NT_4319.png" (
+  echo ERROR: Last frame NT_4319.png not found. Render may be incomplete.
   goto :failure
 )
 
 :encode
 call :find_ffmpeg
 if not defined FFMPEG_READY (
-  echo ERROR: FFmpeg not available. PNG frames have not been deleted.
-  echo You may install FFmpeg later and run this CMD again.
+  echo ERROR: FFmpeg not found, and automatic installation unavailable.
+  echo PNG frames remain safe and can be encoded when FFmpeg is installed.
   goto :failure
 )
 echo.
-echo Encoding H.264 MP4 using !FFMPEG_EXE!
-"!FFMPEG_EXE!" -hide_banner -loglevel warning -y -framerate 24 -start_number 0 -i "%NEOTOKYO_OUTPUT_DIR%\Frames\NT_%%04d.png" -frames:v 576 -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart "%NEOTOKYO_OUTPUT_DIR%\NeoTokyo_Flythrough.mp4"
+echo Encoding %EXPECTED_FRAMES% PNG frames to H.264 MP4...
+echo Encoder: !FFMPEG_EXE!
+"!FFMPEG_EXE!" -hide_banner -loglevel warning -y -framerate %FPS% -start_number 0 -i "%NEOTOKYO_OUTPUT_DIR%\Frames\NT_%%04d.png" -frames:v %EXPECTED_FRAMES% -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart "%NEOTOKYO_OUTPUT_DIR%\%VIDEO_NAME%"
 if errorlevel 1 (
-  echo ERROR: FFmpeg encoding failed. PNG frames are intact.
+  echo ERROR: FFmpeg encoding failed. PNG frames preserved.
   goto :failure
 )
-if not exist "%NEOTOKYO_OUTPUT_DIR%\NeoTokyo_Flythrough.mp4" (
-  echo ERROR: MP4 file not created.
+if not exist "%NEOTOKYO_OUTPUT_DIR%\%VIDEO_NAME%" (
+  echo ERROR: No MP4 file created.
   goto :failure
 )
-for %%V in ("%NEOTOKYO_OUTPUT_DIR%\NeoTokyo_Flythrough.mp4") do (
+for %%V in ("%NEOTOKYO_OUTPUT_DIR%\%VIDEO_NAME%") do (
   if %%~zV LSS 10240 (
-    echo ERROR: MP4 file size is suspiciously small.
+    echo ERROR: MP4 output unexpectedly small.
     goto :failure
   )
 )
 echo.
-echo SUCCESS! MP4:
-echo %NEOTOKYO_OUTPUT_DIR%\NeoTokyo_Flythrough.mp4
+echo SUCCESS: %NEOTOKYO_OUTPUT_DIR%\%VIDEO_NAME%
 start "" explorer "%NEOTOKYO_OUTPUT_DIR%"
-echo Source frames have been kept for quality review.
+echo Render PNG files are preserved for review.
 pause
 exit /b 0
 
 :find_ffmpeg
-rem Honor explicit FFMPEG_EXE override first.
 if defined FFMPEG_EXE (
   "%FFMPEG_EXE%" -version >nul 2>nul
   if not errorlevel 1 set "FFMPEG_READY=1"
@@ -144,15 +159,11 @@ if defined FFMPEG_READY exit /b 0
 call :find_winget_package
 if defined FFMPEG_READY exit /b 0
 
-rem First-time install using the official Windows Package Manager.
 where winget.exe >nul 2>nul
-if errorlevel 1 (
-  echo WARNING: winget is unavailable. FFmpeg cannot be auto-installed.
-  exit /b 0
-)
-echo FFmpeg not found. Installing Gyan.FFmpeg with winget...
+if errorlevel 1 exit /b 0
+echo FFmpeg missing; attempting Windows Package Manager installation...
 winget install --id Gyan.FFmpeg -e --source winget --accept-source-agreements --accept-package-agreements --disable-interactivity
-if errorlevel 1 echo WARNING: winget installation unsuccessful or declined.
+if errorlevel 1 echo WARNING: FFmpeg installation failed or was declined.
 for /f "delims=" %%P in ('where ffmpeg.exe 2^>nul') do (
   if not defined FFMPEG_READY (
     set "FFMPEG_EXE=%%P"
@@ -160,18 +171,13 @@ for /f "delims=" %%P in ('where ffmpeg.exe 2^>nul') do (
   )
 )
 if defined FFMPEG_READY exit /b 0
-if exist "%LOCALAPPDATA%\Microsoft\WinGet\Links\ffmpeg.exe" (
-  set "FFMPEG_EXE=%LOCALAPPDATA%\Microsoft\WinGet\Links\ffmpeg.exe"
-  set "FFMPEG_READY=1"
-)
-if defined FFMPEG_READY exit /b 0
 call :find_winget_package
 exit /b 0
 
 :find_winget_package
-rem WinGet can install ffmpeg in a package folder without refreshing PATH.
 if not exist "%LOCALAPPDATA%\Microsoft\WinGet\Packages" exit /b 0
-for /f "delims=" %%P in ('powershell -NoProfile -Command "$r=Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages'; $f=Get-ChildItem -LiteralPath $r -Directory -Filter 'Gyan.FFmpeg*' -ErrorAction SilentlyContinue | ForEach-Object {Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Filter ffmpeg.exe -ErrorAction SilentlyContinue} | Select-Object -First 1 -ExpandProperty FullName; if($f){Write-Output $f}"') do (
+rem PowerShell's double-quoted command avoids nested single-quote CMD parsing.
+for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "$p=Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages'; Get-ChildItem -Path $p -Recurse -Filter ffmpeg.exe -File -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName"`) do (
   if not defined FFMPEG_READY (
     set "FFMPEG_EXE=%%P"
     set "FFMPEG_READY=1"
@@ -185,7 +191,8 @@ exit /b 0
 
 :failure
 echo.
-echo NeoTokyo did not produce an MP4. Existing PNG frames are preserved.
+echo NeoTokyo did not produce the 3-minute MP4.
 if defined NEOTOKYO_OUTPUT_DIR echo Output: %NEOTOKYO_OUTPUT_DIR%
+echo Any completed frames were not deleted.
 pause
 exit /b 1
