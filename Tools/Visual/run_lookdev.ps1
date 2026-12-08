@@ -87,11 +87,21 @@ $result = Get-Content -Raw -LiteralPath $applyReport | ConvertFrom-Json
 $phaseResult['report_status'] = $result.status
 $phaseResult['stage'] = if ($result.status -eq 'saved') { 'saved' } else { 'python_error' }
 if ($result.message) { $phaseResult['message'] = [string]$result.message }
-$phaseResult | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $diagnosticPath -Encoding UTF8
-if ($result.status -ne 'saved') {
-  throw ("LookDev editor pass failed in phase '" + $result.status + "': " + $result.message)
+if ($result.material) {
+    $phaseResult['material'] = $result.material
 }
-Write-Host 'Phase 1 saved, continuing to render.'
+$phaseResult | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $diagnosticPath -Encoding UTF8
+if ($result.status -ne 'saved') {
+    throw ("LookDev editor pass failed in phase '" + $result.status + "': " + $result.message)
+}
+# Fail BEFORE starting a costly 4320-frame render if the material remains unused.
+if ($result.material -and $result.material.result -notin @('assigned', 'already_assigned')) {
+    $phaseResult['stage'] = 'material_not_assigned'
+    $phaseResult | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $diagnosticPath -Encoding UTF8
+    throw ("Level PostProcess saved, but wet asphalt was NOT assigned to the road (result: " +
+           $result.material.result + "). No GPU render was started. See phase1_diagnostics.json.")
+}
+Write-Host 'Phase 1 saved and wet asphalt assigned; continuing to render.'
 
 Write-Host 'Phase 2: original moving camera, enhanced MRQ profile.'
 & $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$entry" '-log'
