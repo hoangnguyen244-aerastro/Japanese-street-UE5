@@ -386,10 +386,11 @@ def apply():
             report["effects"]["dust"] = {"type": "animated_alpha_card",
                                           "count": PRESET["dust_sheet_count"]}
     report_niagara_candidates()
-    # Count visible sheets or fog, not a WindDirectionalSource alone.
-    visual_keys = ("fog", "rain", "steam", "dust")
-    report["status"] = ("configured" if any(k in report["effects"] for k in visual_keys)
-                        else "no_effects_applied")
+    # Gate MRQ on actual atmospheric fog AND visible rain sheets.  Wind
+    # alone is never considered a successfully configured weather scene.
+    have_fog = report["effects"].get("fog", {}).get("result") == "configured"
+    have_rain = report["effects"].get("rain", {}).get("count", 0) > 0
+    report["status"] = "configured" if have_fog and have_rain else "incomplete"
     write()
     log("Effects configured: {}; report: {}".format(report["effects"], OUT))
     return {"status": report["status"], "effects": report["effects"],
