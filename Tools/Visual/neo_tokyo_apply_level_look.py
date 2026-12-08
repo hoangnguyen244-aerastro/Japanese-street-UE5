@@ -25,12 +25,19 @@ def report(status, **extra):
         json.dump({"status": status, **extra}, file, ensure_ascii=False, indent=2)
     unreal.log("NEOTOKYO LOOKDEV: {} {}".format(status, extra))
 
+# This marker is written BEFORE loading any level or creating assets.
+# If it is absent after UE exits, the Editor did not execute this script,
+# or failed before Python initialized; inspect the engine startup log.
+report("started", stage="python_bootstrap", script=__file__,
+       project_dir=unreal.Paths.project_dir())
 try:
+    report("loading_level", level=LEVEL)
     unreal.EditorLevelLibrary.load_level(LEVEL)
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     if not world or "Level2_Tokyo" not in world.get_path_name():
         raise RuntimeError("Level2_Tokyo did not load")
 
+    report("level_loaded", world=world.get_path_name())
     actor_api = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     actors = list(actor_api.get_all_level_actors())
     existing = [a for a in actors if a.get_actor_label() == LABEL]
@@ -63,6 +70,7 @@ try:
     except Exception:
         unreal.log_warning("NeoTokyo: is_spatially_loaded not editable; check PP volume at runtime")
 
+    report("postprocess_configured", actor=LABEL)
     # Optional PBR asphalt pass; errors never destroy an existing road material.
     material_report = {"result": "not_run"}
     try:
@@ -77,6 +85,7 @@ try:
         material_report = {"result": "error", "reason": str(material_error)}
         unreal.log_warning("NeoTokyo wet material pass skipped: {}".format(material_error))
 
+    report("saving_level", material=material_report)
     if not unreal.EditorLevelLibrary.save_current_level():
         raise RuntimeError("Lookdev volume configured but level save reported failure.")
     report("saved", actor=LABEL, level=world.get_path_name(),
