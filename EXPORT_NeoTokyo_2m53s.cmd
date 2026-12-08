@@ -104,7 +104,7 @@ if exist "%LOCALAPPDATA%\Microsoft\WinGet\Links\ffmpeg.exe" (
 )
 if defined FFMPEG_READY exit /b
 if exist "%LOCALAPPDATA%\Microsoft\WinGet\Packages" (
-  for /f "delims=" %%P in ('powershell -NoProfile -Command "$p=Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages'; Get-ChildItem -LiteralPath $p -Directory -Filter 'Gyan.FFmpeg*' -ErrorAction SilentlyContinue | ForEach-Object {Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Filter ffmpeg.exe -ErrorAction SilentlyContinue} | Select-Object -First 1 -ExpandProperty FullName"') do (
+  for /f "delims=" %%P in ('where /r "%LOCALAPPDATA%\Microsoft\WinGet\Packages" ffmpeg.exe 2^>nul') do (
     if not defined FFMPEG_READY (
       set "FFMPEG_EXE=%%P"
       set "FFMPEG_READY=1"
