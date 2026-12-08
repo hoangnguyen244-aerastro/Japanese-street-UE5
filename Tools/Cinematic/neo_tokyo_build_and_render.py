@@ -19,7 +19,6 @@ DURATION_SECONDS = 180
 FRAME_COUNT = FPS * DURATION_SECONDS
 RENDER_WIDTH = 1280
 RENDER_HEIGHT = 720
-FOCAL_LENGTH_MM = 20.0
 FOCAL_LENGTH_MM = 20.0  # Wide-angle: actual CineCamera lens, not merely an offset.
 
 OUTPUT = os.environ.get("NEOTOKYO_OUTPUT_DIR", os.path.join(
@@ -93,7 +92,9 @@ def _bounds_from_desc(desc):
 
 
 def choose_camera_route():
-    road_desc, spawn_desc, descriptor_count = _find_world_descriptors()
+    # _find_world_descriptors() returns exactly (road_descriptor, count).
+    # PlayerStart is queried from the loaded level actors below.
+    road_desc, descriptor_count = _find_world_descriptors()
     bounds = _bounds_from_desc(road_desc)
     actors = list(unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors())
     spawn = (900.0, 850.0, 92.013)
