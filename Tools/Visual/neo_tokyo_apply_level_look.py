@@ -117,6 +117,20 @@ try:
         material_report = {"result": "error", "reason": str(material_error)}
         unreal.log_warning("NeoTokyo wet material pass skipped: {}".format(material_error))
 
+    # Read-only mesh / texture inventory for the next actual geometry pass.
+    asset_audit = {"status": "not_run"}
+    try:
+        audit_script = os.path.join(
+            unreal.Paths.project_dir(), "Tools", "Visual",
+            "neo_tokyo_asset_quality_audit.py")
+        audit_spec = importlib.util.spec_from_file_location(
+            "neo_tokyo_asset_quality_audit", audit_script)
+        audit_module = importlib.util.module_from_spec(audit_spec)
+        audit_spec.loader.exec_module(audit_module)
+        asset_audit = audit_module.audit_assets()
+    except Exception as audit_error:
+        asset_audit = {"status": "error", "reason": str(audit_error)}
+        unreal.log_warning("NeoTokyo asset quality audit failed: {}".format(audit_error))
     report("saving_level", material=material_report)
     subsystem = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     if not subsystem.save_current_level():
@@ -127,7 +141,7 @@ try:
     report("saved", actor=LABEL, level=world.get_path_name(),
            changes={"bloom_intensity": 0.30, "auto_exposure_bias": -0.5,
                     "vignette_intensity": 0.24, "unbound": True},
-           material=material_report,
+           material=material_report, asset_quality_audit=asset_audit,
            note="Original imported meshes/materials are unchanged; revert branch to undo.")
     unreal.SystemLibrary.quit_editor()
 except Exception as error:
