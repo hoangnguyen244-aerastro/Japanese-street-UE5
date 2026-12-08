@@ -104,7 +104,7 @@ if not exist "%NEOTOKYO_OUTPUT_DIR%\pipeline_status.json" (
   echo ERROR: No pipeline_status.json found. Check Saved\Logs\L1.log.
   goto :failure
 )
-powershell -NoProfile -Command "$j=Get-Content -Raw -LiteralPath '%NEOTOKYO_OUTPUT_DIR%\pipeline_status.json' | ConvertFrom-Json; Write-Host ('Unreal stage: ' + $j.stage); if ($j.stage -ne 'render_finished' -or -not $j.success) {exit 1}"
+powershell -NoProfile -Command "$j=Get-Content -Raw -LiteralPath '%NEOTOKYO_OUTPUT_DIR%\pipeline_status.json' | ConvertFrom-Json; Write-Host ('Unreal stage: ' + $j.stage); if ($j.stage -ne 'render_finished' -or -not $j.success) { if ($j.message) { Write-Host ('Python error: ' + $j.message) -ForegroundColor Red }; if ($j.traceback) { Write-Host $j.traceback -ForegroundColor Red }; exit 1 }"
 if errorlevel 1 (
   echo ERROR: Unreal Movie Render Queue did not complete.
   goto :failure
