@@ -88,8 +88,17 @@ echo.
 echo Starting UE5.4 3-minute render...
 echo Output: %NEOTOKYO_OUTPUT_DIR%
 echo Keep the computer powered on; do not close Unreal during rendering.
-"%UE_EDITOR_EXE%" "%PROJECT%" /Game/Level2_Tokyo -ExecutePythonScript="%SCRIPT%" -log
+rem GUI executable launches asynchronously from a .cmd; START /WAIT is
+rem required so pipeline_status.json is checked AFTER Unreal exits.
+rem Keep the editor log in this run's own output folder.
+start "" /wait "%UE_EDITOR_EXE%" "%PROJECT%" /Game/Level2_Tokyo "-ExecutePythonScript=%SCRIPT%" "-abslog=%NEOTOKYO_OUTPUT_DIR%\unreal_cinematic.log" -log
 set "UE_EXIT=%ERRORLEVEL%"
+echo Unreal process exited with code %UE_EXIT%.
+if not "%UE_EXIT%"=="0" (
+  echo ERROR: Unreal returned a nonzero exit code.
+  echo Inspect %NEOTOKYO_OUTPUT_DIR%\unreal_cinematic.log
+  goto :failure
+)
 
 if not exist "%NEOTOKYO_OUTPUT_DIR%\pipeline_status.json" (
   echo ERROR: No pipeline_status.json found. Check Saved\Logs\L1.log.
