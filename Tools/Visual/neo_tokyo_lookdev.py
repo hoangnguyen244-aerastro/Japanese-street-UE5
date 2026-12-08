@@ -9,11 +9,11 @@ import json
 import os
 import unreal
 
-PROFILE_NAME = "NeoTokyo_AfterRain_Cinematic_v2_1080p"
+PROFILE_NAME = "NeoTokyo_AfterRain_Cinematic_v3_Stable1080p"
 
 # Favor reflections / contact depth over costly hardware ray tracing.
 # These are per-render CVars, restored by MRQ when it finishes.
-# RTX 3060 Laptop 6 GB: conservative 720p test, increase cautiously.
+# RTX 3060 Laptop 6 GB: 1080p with one spatial sample and disabled dynamic res.
 CINEMATIC_CVARS = {
     "r.Lumen.Reflections.Allow": 1.0,
     "r.Lumen.Reflections.Quality": 3.0,
@@ -25,7 +25,9 @@ CINEMATIC_CVARS = {
     "r.AmbientOcclusionMaxQuality": 90.0,
     "r.MotionBlurQuality": 3.0,
     "r.MaxAnisotropy": 16.0,
-    "r.Streaming.PoolSize": 1400.0,
+    "r.Streaming.PoolSize": 1100.0,
+    # Explicitly disable dynamic resolution for MRQ/PIE renderer.
+    "r.DynamicRes.OperationMode": 0.0,
 }
 
 PLAYABLE_CVARS = {
@@ -61,13 +63,13 @@ def apply_mrq_profile(config, profile="cinematic"):
             "output_resolution", unreal.IntPoint(x=1920, y=1080))
         aa = config.find_or_add_setting_by_class(
             unreal.MoviePipelineAntiAliasingSetting)
-        aa.set_editor_property("spatial_sample_count", 2)
+        aa.set_editor_property("spatial_sample_count", 1)
         aa.set_editor_property("temporal_sample_count", 1)
-        # Keep the project's temporal antialiasing method and 2 samples
-        # rather than changing sampling techniques during a known-good job.
+        # One spatial sample preserves the stable earlier MRQ sampling path.
+        # The previous 1080p + two-sample MRQ crashed mid-render.
         render_details = {
             "resolution": [1920, 1080],
-            "spatial_samples": 2,
+            "spatial_samples": 1,
             "temporal_samples": 1,
         }
     unreal.log("NeoTokyo: MRQ visual profile {} loaded; quality={} CVars={}".format(
