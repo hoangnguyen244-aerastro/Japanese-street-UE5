@@ -57,6 +57,11 @@ try:
     settings.set_editor_property("override_vignette_intensity", True)
     settings.set_editor_property("vignette_intensity", 0.24)
     pp_actor.set_editor_property("settings", settings)
+    # Avoid World Partition streaming out this unbound global look volume.
+    try:
+        pp_actor.set_editor_property("is_spatially_loaded", False)
+    except Exception:
+        unreal.log_warning("NeoTokyo: is_spatially_loaded not editable; check PP volume at runtime")
 
     if not unreal.EditorLevelLibrary.save_current_level():
         raise RuntimeError("Lookdev volume configured but level save reported failure.")
@@ -64,7 +69,9 @@ try:
            changes={"bloom_intensity": 0.30, "auto_exposure_bias": -0.5,
                     "vignette_intensity": 0.24, "unbound": True},
            note="Original imported meshes/materials are unchanged; revert branch to undo.")
+    unreal.SystemLibrary.quit_editor()
 except Exception as error:
     report("error", message=str(error), traceback=traceback.format_exc())
     unreal.log_error(traceback.format_exc())
+    unreal.SystemLibrary.quit_editor()
     raise
