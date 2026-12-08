@@ -148,6 +148,26 @@ try:
         except Exception as pass_error:
             asset_passes[module_name] = {"error": str(pass_error)}
             unreal.log_warning("NeoTokyo optional AAA pass {}: {}".format(module_name, pass_error))
+    # Weather V1 runs on this feature branch only; safe to disable through
+    # NEOTOKYO_WEATHER=0 for diagnostic reruns. Effects are prefixed NTWX_V1_.
+    weather_report = {"status": "disabled"}
+    if os.environ.get("NEOTOKYO_WEATHER", "1") != "0":
+        try:
+            import importlib.util
+            weather_file = os.path.join(
+                unreal.Paths.project_dir(), "Tools", "Visual",
+                "neo_tokyo_weather_v1.py")
+            weather_spec = importlib.util.spec_from_file_location(
+                "neo_tokyo_weather_v1", weather_file)
+            weather_module = importlib.util.module_from_spec(weather_spec)
+            weather_spec.loader.exec_module(weather_module)
+            weather_report = weather_module.apply()
+        except Exception as weather_error:
+            weather_report = {"status": "error",
+                              "message": str(weather_error),
+                              "traceback": traceback.format_exc()}
+            unreal.log_warning("NeoTokyo weather pass failed: {}".format(weather_error))
+    report("weather_configured", weather=weather_report)
     report("saving_level", material=material_report)
     subsystem = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     if not subsystem.save_current_level():
@@ -160,6 +180,7 @@ try:
                     "vignette_intensity": 0.17, "unbound": True},
            material=material_report, asset_quality_audit=asset_audit,
            aaa_passes=asset_passes,
+           weather=weather_report,
            note="Original imported meshes/materials are unchanged; revert branch to undo.")
     unreal.SystemLibrary.quit_editor()
 except Exception as error:
