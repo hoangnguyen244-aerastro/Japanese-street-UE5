@@ -22,6 +22,55 @@ def find_texture(candidates, suffixes):
     return None
 
 
+def _find_loaded_road_components():
+    """Find loaded road by actor label or Static Mesh path.
+
+    The original mesh may be replaced by a collision-copy mesh.
+    """
+    matches = []
+    actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
+    for actor in actors:
+        label = actor.get_actor_label().lower()
+        for comp in actor.get_components_by_class(unreal.StaticMeshComponent):
+            mesh = comp.get_editor_property("static_mesh")
+            mesh_path = mesh.get_path_name().split(".")[0].lower() if mesh else ""
+            if ("tokyostreet_uvremapping_streets_ground" in label or
+                    mesh_path == ROAD_PACKAGE.lower() or
+                    "streetsground_collision" in mesh_path):
+                matches.append((actor, comp))
+    return matches
+
+
+def _load_road_partition_actor():
+    """Load only the road's World Partition actor by GUID (UE 5.4)."""
+    details = {"descriptors": 0, "matching_descriptors": 0, "load_error": None}
+    try:
+        lib = unreal.WorldPartitionBlueprintLibrary
+        descs = list(lib.get_actor_descs() or [])
+        details["descriptors"] = len(descs)
+        matches = []
+        for desc in descs:
+            fragments = []
+            for key in ("label", "name", "actor_label", "actor_name"):
+                try:
+                    fragments.append(str(desc.get_editor_property(key)))
+                except Exception:
+                    pass
+            if "tokyostreet_uvremapping_streets_ground" in " ".join(fragments).lower():
+                matches.append(desc)
+        details["matching_descriptors"] = len(matches)
+        if len(matches) == 1:
+            guid = matches[0].get_editor_property("guid")
+            lib.load_actors([guid])
+            unreal.log("NeoTokyo: requested World Partition road actor load {}".format(guid))
+        elif len(matches) > 1:
+            details["load_error"] = "Ambiguous road descriptors"
+    except Exception as err:
+        details["load_error"] = str(err)
+        unreal.log_warning("NeoTokyo: World Partition road load failed: {}".format(err))
+    return details
+
+
 def build_wet_asphalt():
     assets = unreal.EditorAssetLibrary
     paths = assets.list_assets("/Game/MyAsset/Tokyo", recursive=True, include_folder=False)
@@ -93,16 +142,16 @@ def build_wet_asphalt():
         if not assets.save_loaded_asset(mat):
             raise RuntimeError("Could not save wet asphalt material")
 
-    actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
-    targets = []
-    for actor in actors:
-        for component in actor.get_components_by_class(unreal.StaticMeshComponent):
-            mesh = component.get_editor_property("static_mesh")
-            if mesh and mesh.get_path_name().split(".")[0] == ROAD_PACKAGE:
-                targets.append(component)
+    targets = _find_loaded_road_components()
+    load_report = {"attempted": False}
+    if not targets:
+        load_report = _load_road_partition_actor()
+        load_report["attempted"] = True
+        targets = _find_loaded_road_components()
+    unreal.log("NeoTokyo: {} road component candidates after WP load".format(len(targets)))
     original = []
     if len(targets) == 1:
-        component = targets[0]
+        actor, component = targets[0]
         if component.get_num_materials() == 1:
             prior = component.get_material(0)
             original.append(prior.get_path_name() if prior else None)
@@ -110,9 +159,11 @@ def build_wet_asphalt():
             component.set_material(0, mat)
             unreal.log("NeoTokyo: wet asphalt assigned to loaded street actor")
             return {"result": "assigned", "material": MATERIAL_PATH,
-                    "original_materials": original}
+                    "original_materials": original, "actor": actor.get_actor_label(),
+                    "world_partition": load_report}
     unreal.log_warning(
         "NeoTokyo: material created but not assigned; found {} loaded street components. "
         "World Partition may not have loaded the street.".format(len(targets)))
     return {"result": "created_unassigned", "material": MATERIAL_PATH,
-            "street_components_found": len(targets)}
+            "street_components_found": len(targets),
+            "world_partition": load_report}
