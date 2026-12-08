@@ -48,11 +48,12 @@ Write-Host "Output : $renderDir"
 Write-Host 'Phase 1: saving look development PP volume in the current Git feature branch'
 $applyReport = Join-Path $root 'Saved\NeoTokyoAudit\visual_upgrade_applied.json'
 $diagnosticPath = Join-Path $renderDir 'phase1_diagnostics.json'
-$engineLog = Join-Path $root 'Saved\Logs\L1.log'
+$engineLog = Join-Path $renderDir 'phase1_unreal.log'
 if (Test-Path -LiteralPath $applyReport) { Remove-Item -LiteralPath $applyReport -Force }
 $phaseStart = Get-Date
 $phaseResult = [ordered]@{
-  stage = 'starting'
+  stage = 'unreal_editor_running'
+  note = 'Unreal Editor is running; this is not yet a failure. The status will update after the UE process exits.'
   engine_path = $ue
   python_script = $lookScript
   engine_log = $engineLog
@@ -62,7 +63,8 @@ $phaseResult | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $diagnosticPat
 if (-not (Test-Path -LiteralPath $lookScript -PathType Leaf)) {
   throw "LookDev Python source missing: $lookScript"
 }
-& $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$lookScript" '-log'
+Write-Host "Phase 1 Unreal log: $engineLog"
+& $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$lookScript" "-abslog=$engineLog" '-log'
 $phaseResult['exit_code'] = $LASTEXITCODE
 $phaseResult['finished_at'] = (Get-Date).ToString('o')
 if (-not (Test-Path -LiteralPath $applyReport)) {
