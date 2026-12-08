@@ -25,3 +25,7 @@
 /AuditOutput/
 *.tmp
 *.log
+
+# Python scripting runtime cache
+__pycache__/
+*.py[cod]
