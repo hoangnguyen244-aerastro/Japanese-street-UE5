@@ -6,7 +6,7 @@ known, stable editor properties. No textures, imported meshes, sky components,
 Blueprints, or gameplay geometry are deleted or altered.
 
 Run with -ExecutePythonScript (no UI steps). This script CHANGES the world
-and saves it: use only on feature/ghostwire-tokyo-visual-upgrade. Git diff
+and saves it: use only on feature/aaa-lookdev-material-pass. Git diff
 should be reviewed before merging. Existing Git commits are the rollback.
 """
 import json
@@ -90,11 +90,11 @@ try:
     pp_actor.set_editor_property("blend_weight", 1.0)
     settings = pp_actor.get_editor_property("settings")
     settings.set_editor_property("override_bloom_intensity", True)
-    settings.set_editor_property("bloom_intensity", 0.30)
+    settings.set_editor_property("bloom_intensity", 0.22)
     settings.set_editor_property("override_auto_exposure_bias", True)
-    settings.set_editor_property("auto_exposure_bias", -0.5)
+    settings.set_editor_property("auto_exposure_bias", -0.32)
     settings.set_editor_property("override_vignette_intensity", True)
-    settings.set_editor_property("vignette_intensity", 0.24)
+    settings.set_editor_property("vignette_intensity", 0.17)
     pp_actor.set_editor_property("settings", settings)
     # Avoid World Partition streaming out this unbound global look volume.
     try:
@@ -131,6 +131,23 @@ try:
     except Exception as audit_error:
         asset_audit = {"status": "error", "reason": str(audit_error)}
         unreal.log_warning("NeoTokyo asset quality audit failed: {}".format(audit_error))
+    # Texture import fixes and reusable PBR masters are independent and
+    # nonfatal: a failed material node must never break the tested MP4 route.
+    asset_passes = {}
+    for module_name, module_file, entry in (
+            ("neo_tokyo_aaa_texture_pass", "neo_tokyo_aaa_texture_pass.py", "apply"),
+            ("neo_tokyo_build_material_library", "neo_tokyo_build_material_library.py", "create")):
+        try:
+            import importlib.util
+            path = os.path.join(unreal.Paths.project_dir(), "Tools", "Visual", module_file)
+            spec = importlib.util.spec_from_file_location(module_name, path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            data = getattr(module, entry)()
+            asset_passes[module_name] = data
+        except Exception as pass_error:
+            asset_passes[module_name] = {"error": str(pass_error)}
+            unreal.log_warning("NeoTokyo optional AAA pass {}: {}".format(module_name, pass_error))
     report("saving_level", material=material_report)
     subsystem = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     if not subsystem.save_current_level():
@@ -139,9 +156,10 @@ try:
     if not subsystem.save_all_dirty_levels():
         raise RuntimeError("Saving dirty level/external actor packages failed.")
     report("saved", actor=LABEL, level=world.get_path_name(),
-           changes={"bloom_intensity": 0.30, "auto_exposure_bias": -0.5,
-                    "vignette_intensity": 0.24, "unbound": True},
+           changes={"bloom_intensity": 0.22, "auto_exposure_bias": -0.32,
+                    "vignette_intensity": 0.17, "unbound": True},
            material=material_report, asset_quality_audit=asset_audit,
+           aaa_passes=asset_passes,
            note="Original imported meshes/materials are unchanged; revert branch to undo.")
     unreal.SystemLibrary.quit_editor()
 except Exception as error:
