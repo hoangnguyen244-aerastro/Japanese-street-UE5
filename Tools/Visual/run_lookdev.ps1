@@ -112,6 +112,26 @@ if ($result.material -and $result.material.result -notin @('assigned', 'already_
     throw ("Level PostProcess saved, but wet asphalt was NOT assigned to the road (result: " +
            $result.material.result + "). No GPU render was started. See phase1_diagnostics.json.")
 }
+# Weather branch must actually configure its VFX before a 4320-frame job.
+# The normal lookdev and wet asphalt validation above remain unchanged.
+if ($env:NEOTOKYO_WEATHER -ne '0') {
+    if (-not $result.weather -or $result.weather.status -ne 'configured') {
+        $reason = if ($result.weather) {
+            $result.weather | ConvertTo-Json -Depth 6 -Compress
+        } else { 'Weather report missing from Phase 1' }
+        $phaseResult['stage'] = 'weather_not_configured'
+        $phaseResult['weather'] = $reason
+        $phaseResult | ConvertTo-Json -Depth 8 |
+            Set-Content -LiteralPath $diagnosticPath -Encoding UTF8
+        throw ("Weather V1 did not configure any effects: " + $reason +
+               ". No expensive MRQ render started. See Saved\\NeoTokyoAudit\\weather_v1_report.json.")
+    }
+    $phaseResult['weather'] = $result.weather
+    $phaseResult | ConvertTo-Json -Depth 8 |
+        Set-Content -LiteralPath $diagnosticPath -Encoding UTF8
+    Write-Host ('Phase 1 weather effects: ' +
+        ($result.weather.effects | ConvertTo-Json -Depth 5 -Compress))
+}
 Write-Host 'Phase 1 saved and wet asphalt assigned; continuing to render.'
 
 Write-Host 'Phase 2: original moving camera, enhanced MRQ profile.'
