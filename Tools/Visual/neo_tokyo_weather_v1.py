@@ -280,6 +280,38 @@ def spawn_sheet(label, material, plane, location, scale, roll=90.0):
         pass
     return actor
 
+def apply_wind(center):
+    # Directional wind is modest. Shader sheets use their own UV panning
+    # because Unreal WindDirectionalSource does not move static mesh cards.
+    if not hasattr(unreal, "WindDirectionalSource"):
+        warn("WindDirectionalSource not available in this Unreal build")
+        return {"result": "not_supported"}
+    actor = get_or_spawn(PREFIX+"Wind", unreal.WindDirectionalSource,
+                         unreal.Vector(center.x, center.y, center.z + 300),
+                         unreal.Rotator(0.0, 25.0, 0.0))
+    comp = actor.get_component_by_class(unreal.WindDirectionalSourceComponent)
+    if comp:
+        for name, value in (("strength", 0.16), ("speed", 0.30)):
+            try:
+                comp.set_editor_property(name, value)
+            except Exception as error:
+                warn("Wind {}: {}".format(name, error))
+    return {"result": "configured", "actor": actor.get_actor_label(),
+            "intended_intensity": "light_gust"}
+
+
+def camera_lane_x(road_center, road_extent):
+    # The proven cinematic follows the PlayerStart lane rather than the
+    # bounding-box center of the imported street (which includes sidewalks).
+    api = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    for actor in api.get_all_level_actors():
+        if isinstance(actor, unreal.PlayerStart):
+            x = float(actor.get_actor_location().x)
+            if abs(x - road_center.x) < road_extent.x * .7:
+                return x
+    return float(road_center.x)
+
+
 def report_niagara_candidates():
     # Report only: avoid arbitrary rain VFX imported from unrelated packs.
     try:
@@ -300,6 +332,8 @@ def apply():
     report["road_bounds"] = {
         "center": [center.x, center.y, center.z],
         "extents": [ext.x, ext.y, ext.z]}
+    lane_x = camera_lane_x(center, ext)
+    report["camera_lane_x"] = lane_x
     # Create one original animated alpha material per effect.
     mats = {}
     for effect in ("Rain", "Steam", "Dust"):
@@ -313,6 +347,10 @@ def apply():
         report["effects"]["fog"] = apply_fog(center)
     except Exception as e:
         report["errors"].append({"effect": "fog", "error": str(e)})
+    try:
+        report["effects"]["wind"] = apply_wind(center)
+    except Exception as e:
+        report["errors"].append({"effect": "wind", "error": str(e)})
     plane = lib.load_asset("/Engine/BasicShapes/Plane.Plane")
     if not plane:
         warn("Engine plane unavailable; generated animated materials only")
@@ -322,7 +360,7 @@ def apply():
         if "Rain" in mats:
             for i in range(count):
                 y = center.y + ((i + .5)/count * 1.8 - .9) * ext.y
-                x = center.x + (-140.0 if i % 2 else 145.0)
+                x = lane_x + (-135.0 if i % 2 else 135.0)
                 spawn_sheet(PREFIX+"Rain_{:02d}".format(i),
                             mats["Rain"], plane,
                             unreal.Vector(x, y, center.z + 290.0),
@@ -334,7 +372,7 @@ def apply():
                 y = center.y + (i-1)*min(1200.0, ext.y*0.4)
                 spawn_sheet(PREFIX+"Steam_{:02d}".format(i),
                             mats["Steam"], plane,
-                            unreal.Vector(center.x + 185, y, center.z + 100),
+                            unreal.Vector(lane_x + 185, y, center.z + 100),
                             unreal.Vector(3.2, 1.9, 1.0))
             report["effects"]["steam"] = {"type": "animated_alpha_card",
                                            "count": PRESET["steam_sheet_count"]}
@@ -343,12 +381,15 @@ def apply():
                 y = center.y + (i-1.5)*min(1400.0, ext.y*0.4)
                 spawn_sheet(PREFIX+"Dust_{:02d}".format(i),
                             mats["Dust"], plane,
-                            unreal.Vector(center.x - 160, y, center.z + 125),
+                            unreal.Vector(lane_x - 160, y, center.z + 125),
                             unreal.Vector(3.4, 2.8, 1.0))
             report["effects"]["dust"] = {"type": "animated_alpha_card",
                                           "count": PRESET["dust_sheet_count"]}
     report_niagara_candidates()
-    report["status"] = "configured" if report["effects"] else "no_effects_applied"
+    # Count visible sheets or fog, not a WindDirectionalSource alone.
+    visual_keys = ("fog", "rain", "steam", "dust")
+    report["status"] = ("configured" if any(k in report["effects"] for k in visual_keys)
+                        else "no_effects_applied")
     write()
     log("Effects configured: {}; report: {}".format(report["effects"], OUT))
     return {"status": report["status"], "effects": report["effects"],
