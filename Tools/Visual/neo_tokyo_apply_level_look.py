@@ -63,11 +63,26 @@ try:
     except Exception:
         unreal.log_warning("NeoTokyo: is_spatially_loaded not editable; check PP volume at runtime")
 
+    # Optional PBR asphalt pass; errors never destroy an existing road material.
+    material_report = {"result": "not_run"}
+    try:
+        import importlib.util
+        material_script = os.path.join(
+            unreal.Paths.project_dir(), "Tools", "Visual", "neo_tokyo_wet_asphalt.py")
+        spec = importlib.util.spec_from_file_location("neo_tokyo_wet_asphalt", material_script)
+        wet_module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wet_module)
+        material_report = wet_module.build_wet_asphalt()
+    except Exception as material_error:
+        material_report = {"result": "error", "reason": str(material_error)}
+        unreal.log_warning("NeoTokyo wet material pass skipped: {}".format(material_error))
+
     if not unreal.EditorLevelLibrary.save_current_level():
         raise RuntimeError("Lookdev volume configured but level save reported failure.")
     report("saved", actor=LABEL, level=world.get_path_name(),
            changes={"bloom_intensity": 0.30, "auto_exposure_bias": -0.5,
                     "vignette_intensity": 0.24, "unbound": True},
+           material=material_report,
            note="Original imported meshes/materials are unchanged; revert branch to undo.")
     unreal.SystemLibrary.quit_editor()
 except Exception as error:
