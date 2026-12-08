@@ -131,7 +131,13 @@ $statusPath = Join-Path $renderDir 'pipeline_status.json'
 if (-not (Test-Path -LiteralPath $statusPath)) { throw 'MRQ pipeline_status.json missing.' }
 $status = Get-Content -Raw -LiteralPath $statusPath | ConvertFrom-Json
 if ($status.stage -ne 'render_finished' -or -not $status.success) {
-    throw ("MRQ render did not finish: " + $status.message)
+    $why = if ($status.message) { [string]$status.message } else { "Stage: $($status.stage)" }
+    Write-Host ("Phase 2 failed: " + $why) -ForegroundColor Red
+    if ($status.traceback) {
+        Write-Host $status.traceback -ForegroundColor Red
+    }
+    throw ("MRQ render did not finish: " + $why +
+           ". See $statusPath and $phase2Log")
 }
 $frames = Join-Path $renderDir 'Frames'
 if (-not (Test-Path -LiteralPath (Join-Path $frames 'NT_4151.png'))) {
