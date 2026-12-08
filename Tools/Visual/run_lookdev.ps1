@@ -63,28 +63,28 @@ if (-not (Test-Path -LiteralPath $lookScript -PathType Leaf)) {
   throw "LookDev Python source missing: $lookScript"
 }
 & $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$lookScript" '-log'
-$phaseResult.exit_code = $LASTEXITCODE
-$phaseResult.finished_at = (Get-Date).ToString('o')
+$phaseResult['exit_code'] = $LASTEXITCODE
+$phaseResult['finished_at'] = (Get-Date).ToString('o')
 if (-not (Test-Path -LiteralPath $applyReport)) {
-  $phaseResult.stage = 'python_report_missing'
+  $phaseResult['stage'] = 'python_report_missing'
   if (Test-Path -LiteralPath $engineLog) {
     $lines = @(Get-Content -LiteralPath $engineLog -Tail 160 -ErrorAction SilentlyContinue)
-    $phaseResult.log_tail = @($lines)
-    $phaseResult.matches = @($lines | Where-Object {
+    $phaseResult['log_tail'] = @($lines)
+    $phaseResult['matches'] = @($lines | Where-Object {
       $_ -match '(LogPython|Error:|Fatal|Traceback|ExecutePythonScript|NEOTOKYO|LogPluginManager)'
     })
     Write-Host '--- Recent UE startup/Python errors ---' -ForegroundColor Yellow
     $phaseResult.matches | Select-Object -Last 25 | ForEach-Object { Write-Host $_ }
   } else {
-    $phaseResult.log_tail = @('Unreal log file missing')
+    $phaseResult['log_tail'] = @('Unreal log file missing')
   }
   $phaseResult | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $diagnosticPath -Encoding UTF8
   throw "LookDev Python script did not create its first status marker. Upload $diagnosticPath for diagnosis."
 }
 $result = Get-Content -Raw -LiteralPath $applyReport | ConvertFrom-Json
-$phaseResult.report_status = $result.status
-$phaseResult.stage = if ($result.status -eq 'saved') { 'saved' } else { 'python_error' }
-if ($result.message) { $phaseResult.message = [string]$result.message }
+$phaseResult['report_status'] = $result.status
+$phaseResult['stage'] = if ($result.status -eq 'saved') { 'saved' } else { 'python_error' }
+if ($result.message) { $phaseResult['message'] = [string]$result.message }
 $phaseResult | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $diagnosticPath -Encoding UTF8
 if ($result.status -ne 'saved') {
   throw ("LookDev editor pass failed in phase '" + $result.status + "': " + $result.message)
