@@ -9,14 +9,13 @@ import json
 import os
 import unreal
 
-PROFILE_NAME = "NeoTokyo_AfterRain_Cinematic_v3_Stable1080p"
+PROFILE_NAME = "NeoTokyo_AfterRain_Cinematic_v4_AAA_Materials"
 
 # Favor reflections / contact depth over costly hardware ray tracing.
 # These are per-render CVars, restored by MRQ when it finishes.
 # RTX 3060 Laptop 6 GB: 1080p with one spatial sample and disabled dynamic res.
 CINEMATIC_CVARS = {
     "r.Lumen.Reflections.Allow": 1.0,
-    "r.Lumen.Reflections.Quality": 3.0,
     "r.BloomQuality": 4.0,
     "r.Tonemapper.Sharpen": 0.30,
     "r.VolumetricFog": 1.0,
@@ -32,7 +31,6 @@ CINEMATIC_CVARS = {
 
 PLAYABLE_CVARS = {
     "r.Lumen.Reflections.Allow": 1.0,
-    "r.Lumen.Reflections.Quality": 1.0,
     "r.BloomQuality": 3.0,
     "r.Tonemapper.Sharpen": 0.25,
     "r.VolumetricFog": 1.0,
@@ -86,7 +84,7 @@ def record_profile(destination, profile, cvars):
             "profile": profile,
             "cvars": cvars,
             "scope": "Movie Render Queue job only; original map unchanged",
-            "lighting_and_materials": "Existing scene; not yet rebuilt",
-            "note": "Night sky/wet asphalt require separate in-editor asset authoring",
+            "lighting_and_materials": "Imported PBR texture corrections + reusable unassigned urban master materials",
+            "note": "Cinematic output retains 1080p/1 sample for stability; new material palette is not mass assigned",
         }, file, indent=2)
     return file_path
