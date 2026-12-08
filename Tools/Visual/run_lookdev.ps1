@@ -1,0 +1,91 @@
+# Windows PowerShell 5.1 — automated NeoTokyo After-Rain LookDev + cinematic.
+# Launch via RUN_NeoTokyo_Ghostwire_Lookdev.cmd.
+# Keeps the user's proven 180-second camera and renders an exact 2:53 MP4.
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$uproject = Join-Path $root 'L1.uproject'
+$camera = Join-Path $root 'Tools\Cinematic\neo_tokyo_build_and_render.py'
+$lookScript = Join-Path $root 'Tools\Visual\neo_tokyo_apply_level_look.py'
+$entry = Join-Path $root 'Tools\Visual\neo_tokyo_visual_entry.py'
+$runRoot = Join-Path $root 'Saved\NeoTokyoRenders'
+
+if (-not (Test-Path -LiteralPath $uproject)) { throw "Missing L1.uproject in $root" }
+if (-not (Test-Path -LiteralPath $camera)) { throw 'Missing 3-minute camera source' }
+$source = Get-Content -Raw -LiteralPath $camera
+if ($source -notmatch 'DURATION_SECONDS\s*=\s*180') {
+    throw 'Expected the tested 180-second cinematic Python script. Preserve your successful local 3-minute camera file.'
+}
+if (Get-Process -Name 'UnrealEditor' -ErrorAction SilentlyContinue) {
+    throw 'Please close Unreal Editor before automated look development.'
+}
+
+$ueCandidates = @(
+    $env:UE_EDITOR_EXE,
+    'C:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe',
+    'D:\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe',
+    'D:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor.exe'
+) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
+if (-not $ueCandidates) { throw 'UE5.4 UnrealEditor.exe not found. Set UE_EDITOR_EXE.' }
+$ue = $ueCandidates[0]
+if (-not (Test-Path -LiteralPath $runRoot)) { New-Item -ItemType Directory -Force -Path $runRoot | Out-Null }
+$runId = 'Lookdev_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+$renderDir = Join-Path $runRoot $runId
+New-Item -ItemType Directory -Force -Path $renderDir | Out-Null
+$env:NEOTOKYO_OUTPUT_DIR = $renderDir
+
+Write-Host '============================================================'
+Write-Host 'NeoTokyo Ghostwire-inspired After Rain — automatic lookdev'
+Write-Host '============================================================'
+Write-Host "Project: $uproject"
+Write-Host "Engine : $ue"
+Write-Host "Output : $renderDir"
+Write-Host 'Phase 1: saving look development PP volume in the current Git feature branch'
+& $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$lookScript" '-log'
+$applyReport = Join-Path $root 'Saved\NeoTokyoAudit\visual_upgrade_applied.json'
+if (-not (Test-Path -LiteralPath $applyReport)) { throw 'LookDev report missing. See Saved\Logs\L1.log.' }
+$result = Get-Content -Raw -LiteralPath $applyReport | ConvertFrom-Json
+if ($result.status -ne 'saved') { throw ("LookDev editor pass failed: " + $result.message) }
+
+Write-Host 'Phase 2: original moving camera, enhanced MRQ profile.'
+& $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$entry" '-log'
+$statusPath = Join-Path $renderDir 'pipeline_status.json'
+if (-not (Test-Path -LiteralPath $statusPath)) { throw 'MRQ pipeline_status.json missing.' }
+$status = Get-Content -Raw -LiteralPath $statusPath | ConvertFrom-Json
+if ($status.stage -ne 'render_finished' -or -not $status.success) {
+    throw ("MRQ render did not finish: " + $status.message)
+}
+$frames = Join-Path $renderDir 'Frames'
+if (-not (Test-Path -LiteralPath (Join-Path $frames 'NT_4151.png'))) {
+    throw 'Expected frame NT_4151.png (02:53) is missing.'
+}
+
+Write-Host 'Phase 3: encode the first 4152 frames to 02:53 H.264 MP4.'
+$ffmpeg = $env:FFMPEG_EXE
+if (-not $ffmpeg -or -not (Test-Path -LiteralPath $ffmpeg)) {
+    $cmd = Get-Command 'ffmpeg.exe' -ErrorAction SilentlyContinue
+    if ($cmd) { $ffmpeg = $cmd.Source }
+}
+if (-not $ffmpeg -or -not (Test-Path -LiteralPath $ffmpeg)) {
+    $link = Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links\ffmpeg.exe'
+    if (Test-Path -LiteralPath $link) { $ffmpeg = $link }
+}
+if (-not $ffmpeg -or -not (Test-Path -LiteralPath $ffmpeg)) {
+    $packageDir = Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages'
+    if (Test-Path -LiteralPath $packageDir) {
+        $found = Get-ChildItem -LiteralPath $packageDir -Directory -Filter 'Gyan.FFmpeg*' -ErrorAction SilentlyContinue |
+            ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Recurse -Filter 'ffmpeg.exe' -File -ErrorAction SilentlyContinue } |
+            Select-Object -First 1
+        if ($found) { $ffmpeg = $found.FullName }
+    }
+}
+if (-not $ffmpeg -or -not (Test-Path -LiteralPath $ffmpeg)) {
+    Write-Warning 'FFmpeg missing; PNG frames preserved. Install FFmpeg, then encode later.'
+    exit 8
+}
+$mp4 = Join-Path $renderDir 'NeoTokyo_AfterRain_2m53s.mp4'
+$pattern = Join-Path $frames 'NT_%04d.png'
+& $ffmpeg '-hide_banner' '-loglevel' 'warning' '-y' '-framerate' '24' '-start_number' '0' '-i' $pattern '-frames:v' '4152' '-c:v' 'libx264' '-preset' 'medium' '-crf' '18' '-pix_fmt' 'yuv420p' '-movflags' '+faststart' $mp4
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $mp4)) { throw 'MP4 encoding failed. PNG frames preserved.' }
+if ((Get-Item -LiteralPath $mp4).Length -lt 10240) { throw 'MP4 unexpectedly small.' }
+Write-Host "SUCCESS: $mp4"
+Start-Process explorer.exe -ArgumentList $renderDir
