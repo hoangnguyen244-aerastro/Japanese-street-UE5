@@ -64,9 +64,20 @@ if (-not (Test-Path -LiteralPath $lookScript -PathType Leaf)) {
   throw "LookDev Python source missing: $lookScript"
 }
 Write-Host "Phase 1 Unreal log: $engineLog"
-& $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$lookScript" "-abslog=$engineLog" '-log'
-$phaseResult['exit_code'] = $LASTEXITCODE
+# UnrealEditor.exe is a Windows GUI application. Invoking it with '&'
+# returns before the editor executes the Python script under Windows PowerShell
+# 5.1 (observed: 38 ms, null exit code). Start-Process -Wait waits for exit.
+$phaseArgs = @(
+    ('"' + $uproject + '"'),
+    '/Game/Level2_Tokyo',
+    ('"-ExecutePythonScript=' + $lookScript + '"'),
+    ('"-abslog=' + $engineLog + '"'),
+    '-log'
+)
+$phaseProcess = Start-Process -FilePath $ue -ArgumentList $phaseArgs -Wait -PassThru
+$phaseResult['exit_code'] = $phaseProcess.ExitCode
 $phaseResult['finished_at'] = (Get-Date).ToString('o')
+$phaseResult['note'] = 'Unreal Editor process exited; report was checked after shutdown.'
 if (-not (Test-Path -LiteralPath $applyReport)) {
   $phaseResult['stage'] = 'python_report_missing'
   if (Test-Path -LiteralPath $engineLog) {
@@ -104,7 +115,18 @@ if ($result.material -and $result.material.result -notin @('assigned', 'already_
 Write-Host 'Phase 1 saved and wet asphalt assigned; continuing to render.'
 
 Write-Host 'Phase 2: original moving camera, enhanced MRQ profile.'
-& $ue $uproject '/Game/Level2_Tokyo' "-ExecutePythonScript=$entry" '-log'
+$phase2Log = Join-Path $renderDir 'phase2_unreal.log'
+$phase2Args = @(
+    ('"' + $uproject + '"'),
+    '/Game/Level2_Tokyo',
+    ('"-ExecutePythonScript=' + $entry + '"'),
+    ('"-abslog=' + $phase2Log + '"'),
+    '-log'
+)
+$phase2Process = Start-Process -FilePath $ue -ArgumentList $phase2Args -Wait -PassThru
+if ($phase2Process.ExitCode -ne 0) {
+    throw "Phase 2 Unreal exited with code $($phase2Process.ExitCode). See $phase2Log"
+}
 $statusPath = Join-Path $renderDir 'pipeline_status.json'
 if (-not (Test-Path -LiteralPath $statusPath)) { throw 'MRQ pipeline_status.json missing.' }
 $status = Get-Content -Raw -LiteralPath $statusPath | ConvertFrom-Json
