@@ -1,0 +1,95 @@
+{
+  "status": "saved",
+  "actor": "NT_Lookdev_AfterRain_PostProcess",
+  "level": "/Game/Level2_Tokyo.Level2_Tokyo",
+  "changes": {
+    "bloom_intensity": 0.22,
+    "auto_exposure_bias": -0.32,
+    "vignette_intensity": 0.17,
+    "unbound": true
+  },
+  "material": {
+    "result": "assigned",
+    "material": "/Game/NeoTokyo/Materials/M_NT_WetAsphalt_Lookdev",
+    "original_materials": [
+      "/Game/NeoTokyo/Materials/M_NT_WetAsphalt_Lookdev.M_NT_WetAsphalt_Lookdev"
+    ],
+    "actor": "TokyoStreet_UVremapping_Streets_ground",
+    "world_partition": {
+      "attempted": false
+    }
+  },
+  "asset_quality_audit": {
+    "meshes": 11,
+    "textures": 81,
+    "report_path": "D:/UnrealProjects/L1/Japanese-street-UE5/Saved/NeoTokyoAudit\\asset_quality_audit.json"
+  },
+  "aaa_passes": {
+    "neo_tokyo_aaa_texture_pass": {
+      "root": "/Game/MyAsset/Tokyo",
+      "modified": [],
+      "skipped": [],
+      "modified_count": 0,
+      "notes": [
+        "Only clearly named and classified texture assets are altered.",
+        "Normal maps: linear color and normal compression, not scalar normal strength.",
+        "Masks: linear and masks compression, without assuming channel packing.",
+        "Source texture pixels and imported static meshes unchanged.",
+        "Changes to cooked packages require committing generated .uasset files."
+      ]
+    },
+    "neo_tokyo_build_material_library": {
+      "created": [],
+      "existing_preserved": [
+        "/Game/NeoTokyo/Materials/AAA/M_NT_Master_UrbanSurface",
+        "/Game/NeoTokyo/Materials/AAA/M_NT_Master_Metal",
+        "/Game/NeoTokyo/Materials/AAA/M_NT_Master_AsphaltWet",
+        "/Game/NeoTokyo/Materials/AAA/M_NT_Master_GlassNeon"
+      ],
+      "errors": [],
+      "assigned_to_scene": false,
+      "note": "Material palette prototypes only. No replacement of imported art or tested road material."
+    }
+  },
+  "weather": {
+    "status": "configured",
+    "effects": {
+      "fog": {
+        "result": "configured",
+        "actor": "ExponentialHeightFog",
+        "before": {
+          "fog_density": "0.04360000044107437",
+          "fog_height_falloff": "0.20000000298023224",
+          "start_distance": "0.0"
+        },
+        "requested": {
+          "fog_density": 0.012,
+          "fog_height_falloff": 0.18,
+          "start_distance": 120.0,
+          "volumetric_fog": true
+        }
+      },
+      "wind": {
+        "result": "configured",
+        "actor": "NTWX_V1_Wind",
+        "intended_intensity": "light_gust"
+      },
+      "rain": {
+        "type": "animated_alpha_card",
+        "count": 16
+      },
+      "steam": {
+        "type": "animated_alpha_card",
+        "count": 3
+      },
+      "dust": {
+        "type": "animated_alpha_card",
+        "count": 4
+      }
+    },
+    "created_actors": 24,
+    "errors": [],
+    "report_path": "D:/UnrealProjects/L1/Japanese-street-UE5/Saved/NeoTokyoAudit\\weather_v1_report.json"
+  },
+  "note": "Original imported meshes/materials are unchanged; revert branch to undo."
+}

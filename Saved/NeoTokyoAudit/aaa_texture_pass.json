@@ -1,0 +1,13 @@
+{
+  "root": "/Game/MyAsset/Tokyo",
+  "modified": [],
+  "skipped": [],
+  "modified_count": 0,
+  "notes": [
+    "Only clearly named and classified texture assets are altered.",
+    "Normal maps: linear color and normal compression, not scalar normal strength.",
+    "Masks: linear and masks compression, without assuming channel packing.",
+    "Source texture pixels and imported static meshes unchanged.",
+    "Changes to cooked packages require committing generated .uasset files."
+  ]
+}

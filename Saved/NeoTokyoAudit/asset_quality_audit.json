@@ -1,0 +1,658 @@
+{
+  "scan_root": "/Game/MyAsset/Tokyo",
+  "asset_count": 105,
+  "meshes": [
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_01.TokyoStreet_UVremapping_Building_01",
+      "num_lods": 1,
+      "num_vertices_lod0": 1812,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_02.TokyoStreet_UVremapping_Building_02",
+      "num_lods": 1,
+      "num_vertices_lod0": 2923,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_03.TokyoStreet_UVremapping_Building_03",
+      "num_lods": 1,
+      "num_vertices_lod0": 2074,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_04.TokyoStreet_UVremapping_Building_04",
+      "num_lods": 1,
+      "num_vertices_lod0": 2588,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_05.TokyoStreet_UVremapping_Building_05",
+      "num_lods": 1,
+      "num_vertices_lod0": 6919,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_06.TokyoStreet_UVremapping_Building_06",
+      "num_lods": 1,
+      "num_vertices_lod0": 3497,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_07.TokyoStreet_UVremapping_Building_07",
+      "num_lods": 1,
+      "num_vertices_lod0": 4250,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_08.TokyoStreet_UVremapping_Building_08",
+      "num_lods": 1,
+      "num_vertices_lod0": 11308,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Building_10.TokyoStreet_UVremapping_Building_10",
+      "num_lods": 1,
+      "num_vertices_lod0": 36,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Car.TokyoStreet_UVremapping_Car",
+      "num_lods": 1,
+      "num_vertices_lod0": 1812,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/TokyoStreet_UVremapping_Streets_ground.TokyoStreet_UVremapping_Streets_ground",
+      "num_lods": 1,
+      "num_vertices_lod0": 954,
+      "num_triangles_lod0": null,
+      "nanite_enabled": false
+    }
+  ],
+  "textures": [
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_AO.Building_01_03_08_Building1_mat_AO",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_BaseColor.Building_01_03_08_Building1_mat_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Curvature.Building_01_03_08_Building1_mat_Curvature",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Emissive.Building_01_03_08_Building1_mat_Emissive",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Height.Building_01_03_08_Building1_mat_Height",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Metallic.Building_01_03_08_Building1_mat_Metallic",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Normal.Building_01_03_08_Building1_mat_Normal",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Roughness.Building_01_03_08_Building1_mat_Roughness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B1/Building_01_03_08_Building1_mat_Thickness.Building_01_03_08_Building1_mat_Thickness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_AO.Building_02_04_10_Building2_mat_AO",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_BaseColor.Building_02_04_10_Building2_mat_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Curvature.Building_02_04_10_Building2_mat_Curvature",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Emissive.Building_02_04_10_Building2_mat_Emissive",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Height.Building_02_04_10_Building2_mat_Height",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Metallic.Building_02_04_10_Building2_mat_Metallic",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Normal.Building_02_04_10_Building2_mat_Normal",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Roughness.Building_02_04_10_Building2_mat_Roughness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B2/Building_02_04_10_Building2_mat_Thickness.Building_02_04_10_Building2_mat_Thickness",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_AO.Building_01_03_08_Building3_mat_AO",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_BaseColor.Building_01_03_08_Building3_mat_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Curvature.Building_01_03_08_Building3_mat_Curvature",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Emissive.Building_01_03_08_Building3_mat_Emissive",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Height.Building_01_03_08_Building3_mat_Height",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Metallic.Building_01_03_08_Building3_mat_Metallic",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Normal.Building_01_03_08_Building3_mat_Normal",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Roughness.Building_01_03_08_Building3_mat_Roughness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B3/Building_01_03_08_Building3_mat_Thickness.Building_01_03_08_Building3_mat_Thickness",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_AO.Building_02_04_10_Building4_mat_2_AO",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_BaseColor.Building_02_04_10_Building4_mat_2_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Curvature.Building_02_04_10_Building4_mat_2_Curvature",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Emissive.Building_02_04_10_Building4_mat_2_Emissive",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Height.Building_02_04_10_Building4_mat_2_Height",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Metallic.Building_02_04_10_Building4_mat_2_Metallic",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Normal.Building_02_04_10_Building4_mat_2_Normal",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Roughness.Building_02_04_10_Building4_mat_2_Roughness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B4/Building_02_04_10_Building4_mat_2_Thickness.Building_02_04_10_Building4_mat_2_Thickness",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_AO.Building_05_Building5_mat_AO",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_BaseColor.Building_05_Building5_mat_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_Emissive.Building_05_Building5_mat_Emissive",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_Height.Building_05_Building5_mat_Height",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_Metallic.Building_05_Building5_mat_Metallic",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_Normal.Building_05_Building5_mat_Normal",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B5/Building_05_Building5_mat_Roughness.Building_05_Building5_mat_Roughness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B5/Building_05_Floor_H_mat_Normal.Building_05_Floor_H_mat_Normal",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B5/Building_05_Floor_H_mat_Roughness.Building_05_Floor_H_mat_Roughness",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_AO.Street_Car_Signal_Building6_mat_2_AO",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_BaseColor.Street_Car_Signal_Building6_mat_2_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_Emissive.Street_Car_Signal_Building6_mat_2_Emissive",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_Height.Street_Car_Signal_Building6_mat_2_Height",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_Metallic.Street_Car_Signal_Building6_mat_2_Metallic",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_Normal.Street_Car_Signal_Building6_mat_2_Normal",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B6/Street_Car_Signal_Building6_mat_2_Roughness.Street_Car_Signal_Building6_mat_2_Roughness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_AO.Building_07_Building7_mat_AO",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_BaseColor.Building_07_Building7_mat_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_Emissive.Building_07_Building7_mat_Emissive",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_Height.Building_07_Building7_mat_Height",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_Metallic.Building_07_Building7_mat_Metallic",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_Normal.Building_07_Building7_mat_Normal",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B7/Building_07_Building7_mat_Roughness.Building_07_Building7_mat_Roughness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_AO.Building_01_03_08_Building8_mat_AO",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_BaseColor.Building_01_03_08_Building8_mat_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Curvature.Building_01_03_08_Building8_mat_Curvature",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Emissive.Building_01_03_08_Building8_mat_Emissive",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Height.Building_01_03_08_Building8_mat_Height",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Metallic.Building_01_03_08_Building8_mat_Metallic",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Normal.Building_01_03_08_Building8_mat_Normal",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Roughness.Building_01_03_08_Building8_mat_Roughness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/B8/Building_01_03_08_Building8_mat_Thickness.Building_01_03_08_Building8_mat_Thickness",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_AO.Street_Car_Signal_Car_mat_AO",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_BaseColor.Street_Car_Signal_Car_mat_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_Emissive.Street_Car_Signal_Car_mat_Emissive",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_Height.Street_Car_Signal_Car_mat_Height",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_Metallic.Street_Car_Signal_Car_mat_Metallic",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_Normal.Street_Car_Signal_Car_mat_Normal",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Car/Street_Car_Signal_Car_mat_Roughness.Street_Car_Signal_Car_mat_Roughness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_AO.Street_Car_Signal_Streets_groundMat_AO",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_BaseColor.Street_Car_Signal_Streets_groundMat_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_Height.Street_Car_Signal_Streets_groundMat_Height",
+      "width": 32,
+      "height": 32,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_Metallic.Street_Car_Signal_Streets_groundMat_Metallic",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_Normal.Street_Car_Signal_Streets_groundMat_Normal",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    },
+    {
+      "path": "/Game/MyAsset/Tokyo/Textures/Street/Street_Car_Signal_Streets_groundMat_Roughness.Street_Car_Signal_Streets_groundMat_Roughness",
+      "width": 2048,
+      "height": 2048,
+      "lod_bias": 0,
+      "never_stream": false
+    }
+  ],
+  "notes": [
+    "File size is not a polygon-count metric.",
+    "LOD information may be unavailable from the active Python API.",
+    "A texture's import resolution is different from the streaming mip resident in VRAM.",
+    "No assets or map geometry were modified by this audit."
+  ]
+}

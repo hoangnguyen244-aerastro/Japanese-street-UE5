@@ -1,0 +1,12 @@
+{
+  "created": [],
+  "existing_preserved": [
+    "/Game/NeoTokyo/Materials/AAA/M_NT_Master_UrbanSurface",
+    "/Game/NeoTokyo/Materials/AAA/M_NT_Master_Metal",
+    "/Game/NeoTokyo/Materials/AAA/M_NT_Master_AsphaltWet",
+    "/Game/NeoTokyo/Materials/AAA/M_NT_Master_GlassNeon"
+  ],
+  "errors": [],
+  "assigned_to_scene": false,
+  "note": "Material palette prototypes only. No replacement of imported art or tested road material."
+}
