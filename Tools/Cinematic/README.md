@@ -171,3 +171,33 @@ was produced by the failed run.
 Next test: pull this commit, close UE, run the same CMD. The new timestamped
 output directory will contain either a successful render or a new Python error.
 Do not import the JSON into Unreal Content Browser.
+
+## MP4 auto-encode update (2026-12-08)
+
+The user's latest run **successfully rendered 576 frames**, but the previous CMD
+could not find FFmpeg. The launcher `RUN_NeoTokyo_Cinematic.cmd` has now been
+fully replaced and can complete this part automatically.
+
+- On launch it checks timestamped `Saved/NeoTokyoRenders` directories, newest first.
+  If a 576-frame render has no MP4, **it does not rerender UE**.
+- It locates FFmpeg via `FFMPEG_EXE`, Windows PATH, the WinGet Links folder,
+  or the `Gyan.FFmpeg` package directory.
+- If FFmpeg is still absent, it attempts a one-time automatic
+  `winget install --id Gyan.FFmpeg ...` using the Windows Package Manager.
+  Installation may show permission prompts or fail due to account/network
+  restrictions. It does not silently download arbitrary executables.
+- It creates `NeoTokyo_Flythrough.mp4` (H.264, 24 FPS, CRF 18), retaining
+  all PNG files and preserving earlier render folders.
+- When no unencoded frames exist, it runs the existing 24-second UE5.4 camera
+  render pipeline and encodes the result.
+- `NEOTOKYO_FORCE_RENDER=1` may be set externally if a new render is wanted.
+
+**Use:** GitHub Desktop > Fetch origin > Pull origin, then double-click
+`RUN_NeoTokyo_Cinematic.cmd`. To encode the already completed 20261208_120405
+run, Unreal Editor does **not** need to open and no manual frame-joining is
+required.
+
+This code is committed and reviewed but has **not** yet been executed on the
+user's actual Windows system. If Windows Package Manager is unavailable,
+FFmpeg must be installed via its trusted distributor. Errors will preserve
+frames and display a clear message.
