@@ -9,7 +9,7 @@ import json
 import os
 import unreal
 
-PROFILE_NAME = "NeoTokyo_AfterRain_Cinematic_v1"
+PROFILE_NAME = "NeoTokyo_AfterRain_Cinematic_v2_1080p"
 
 # Favor reflections / contact depth over costly hardware ray tracing.
 # These are per-render CVars, restored by MRQ when it finishes.
@@ -24,6 +24,8 @@ CINEMATIC_CVARS = {
     "r.VolumetricFog.GridSizeZ": 64.0,
     "r.AmbientOcclusionMaxQuality": 90.0,
     "r.MotionBlurQuality": 3.0,
+    "r.MaxAnisotropy": 16.0,
+    "r.Streaming.PoolSize": 1400.0,
 }
 
 PLAYABLE_CVARS = {
@@ -49,9 +51,28 @@ def apply_mrq_profile(config, profile="cinematic"):
         ok = setting.add_or_update_console_variable(name, float(value))
         if not ok:
             unreal.log_warning("NeoTokyo: MRQ did not accept CVar: " + name)
-    unreal.log("NeoTokyo: MRQ visual profile {} loaded ({} CVars)".format(
-        profile, len(values)))
-    return dict(values)
+    # Cinematic quality affects MRQ only; no global Engine or source material
+    # changes and no resolution increase for the playable profile.
+    render_details = {}
+    if profile == "cinematic":
+        output = config.find_or_add_setting_by_class(
+            unreal.MoviePipelineOutputSetting)
+        output.set_editor_property(
+            "output_resolution", unreal.IntPoint(x=1920, y=1080))
+        aa = config.find_or_add_setting_by_class(
+            unreal.MoviePipelineAntiAliasingSetting)
+        aa.set_editor_property("spatial_sample_count", 2)
+        aa.set_editor_property("temporal_sample_count", 1)
+        # Keep the project's temporal antialiasing method and 2 samples
+        # rather than changing sampling techniques during a known-good job.
+        render_details = {
+            "resolution": [1920, 1080],
+            "spatial_samples": 2,
+            "temporal_samples": 1,
+        }
+    unreal.log("NeoTokyo: MRQ visual profile {} loaded; quality={} CVars={}".format(
+        profile, render_details, len(values)))
+    return dict(values, **{"_mrq_quality": render_details})
 
 
 def record_profile(destination, profile, cvars):
